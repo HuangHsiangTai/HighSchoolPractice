@@ -7,6 +7,19 @@
   ],
   "full": [
     {
+      "path": "grade_11/chemistry/段考2練習1/20261122_練習1_互動解題.html",
+      "questions": [
+        {
+          "id": "single-8",
+          "type": "numeric",
+          "correct": "0.510",
+          "wrong": "1.53",
+          "unit": "°C",
+          "tolerance": "0.005"
+        }
+      ]
+    },
+    {
       "path": "grade_11/math/段考2數輔2/20261106數輔2_互動解題.html",
       "questions": [
         {

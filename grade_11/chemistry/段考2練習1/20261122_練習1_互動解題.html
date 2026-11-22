@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="高二化學第 8 題互動解題，練習元素分析與凝固點下降。">
+  <title>20261122 練習1｜第 8 題互動解題</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: #20333d;
+      background: #f2f4ef;
+      --ink: #20333d;
+      --muted: #5d6c70;
+      --paper: #fffefa;
+      --line: #d9dfd9;
+      --teal: #176b63;
+      --teal-pale: #e8f4ef;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-size: 16px; line-height: 1.75; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #bd684b88; outline-offset: 3px; }
+    .hero { padding: 32px max(20px, calc((100% - 960px) / 2)); background: #214b4a; color: white; border-bottom: 5px solid #d38b58; }
+    .hero p { margin: 0; color: #d7e7e1; }
+    .hero h1 { margin: 5px 0; font-size: clamp(1.8rem, 5vw, 2.7rem); line-height: 1.25; }
+    main { width: min(960px, calc(100% - 32px)); margin: 22px auto 56px; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+    .toolbar nav, .toolbar .controls, .step-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    button { min-height: 42px; padding: 7px 12px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 9px; }
+    button[aria-current="page"], .primary { color: white; background: var(--teal); border-color: var(--teal); }
+    button:disabled { cursor: not-allowed; opacity: .5; }
+    .progress { color: var(--muted); font-size: .94rem; }
+    .panel { margin-top: 16px; overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: 17px; }
+    .panel-head { padding: 19px 24px 16px; background: linear-gradient(120deg, #fffefa, #f1f5ed); border-bottom: 1px solid var(--line); }
+    .panel-head h2 { margin: 4px 0; }
+    .section { padding: 19px 24px; border-bottom: 1px solid var(--line); }
+    .section:last-child { border-bottom: 0; }
+    .section h3 { margin: 0 0 9px; font-size: 1.16rem; }
+    .question-box { padding: 14px 16px; background: #f7f7f1; border-left: 4px solid #214b4a; border-radius: 0 10px 10px 0; }
+    .question-box p { margin: 0 0 9px; }
+    .question-box p:last-child { margin-bottom: 0; }
+    .options { display: grid; gap: 3px; margin: 7px 0 0; padding-left: 1.5rem; }
+    .source { color: var(--muted); font-size: .9rem; }
+    .insight { margin: 0; padding: 13px 16px; background: #edf3ee; border-radius: 11px; }
+    .solution-steps, .practice-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+    .step { display: flex; gap: 12px; margin: 8px 0; padding: 11px 13px; background: #fbfaf5; border: 1px solid var(--line); border-radius: 10px; counter-increment: step; }
+    .step::before { display: grid; flex: 0 0 27px; height: 27px; place-items: center; content: counter(step); color: white; background: #214b4a; border-radius: 50%; font-size: .86rem; font-weight: 800; }
+    .step-hidden { display: none; }
+    .step-controls { margin-top: 10px; }
+    .answer-box { padding: 14px 17px; background: var(--teal-pale); border: 1px solid #b8d8c7; border-radius: 12px; }
+    .answer-title { margin: 0 0 6px; font-weight: 850; }
+    .analysis, .pitfalls { margin: 7px 0 0; padding-left: 1.35rem; }
+    .analysis li, .pitfalls li { padding: 2px 0; }
+    .answer-box p { margin: 5px 0; }
+    .practice-card { padding: 17px; background: #fff9f4; border: 1px solid #e7c9b9; border-radius: 14px; }
+    .practice-card h3 { margin-top: 0; }
+    .practice-stem { font-weight: 650; }
+    .practice-form label { display: block; margin: 12px 0 4px; font-weight: 650; }
+    .number-row { display: flex; align-items: center; gap: 9px; }
+    .number-row input { width: 190px; max-width: 70vw; padding: 8px 10px; background: white; border: 1px solid #bcc8c0; border-radius: 8px; }
+    .grading-hint { margin: 5px 0 12px; color: var(--muted); font-size: .9rem; }
+    .feedback { min-height: 1.7em; margin: 8px 0; }
+    .feedback[data-state="correct"] { color: var(--teal); font-weight: 750; }
+    .feedback[data-state="wrong"], .feedback[data-state="empty"] { color: #9b3e2c; font-weight: 750; }
+    .practice-solution { margin-top: 13px; padding-top: 10px; border-top: 1px solid #ead7ce; }
+    .practice-solution[hidden] { display: none; }
+    .practice-solution h4 { margin: 0; }
+    @media (max-width: 560px) {
+      main { width: calc(100% - 20px); margin-top: 12px; }
+      .hero { padding: 24px 16px; }
+      .panel-head, .section { padding: 16px; }
+      .toolbar { padding: 11px; }
+      .toolbar button, .step-controls button { min-height: 44px; }
+    }
+    @media print {
+      body { background: white; }
+      .hero { padding: 8px 0; color: var(--ink); background: white; border-bottom: 2px solid var(--ink); }
+      .hero p { color: var(--ink); }
+      main { width: 100%; margin: 0; }
+      .toolbar, .step-controls { display: none !important; }
+      .step-hidden { display: flex !important; }
+      .practice-solution[hidden] { display: block !important; }
+      button, .practice-form-fields, .feedback { display: none !important; }
+      .step { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <p>高二化學・元素分析與溶液性質</p>
+    <h1>練習1｜第 8 題</h1>
+  </header>
+  <main>
+    <div class="toolbar">
+      <nav aria-label="題目導覽"><button type="button" id="nav-single-8" data-qid="single-8" aria-controls="panel-single-8" aria-current="page">第 8 題</button></nav>
+      <span class="progress">練習完成 <span id="completion-count">0</span> / 1</span>
+      <div class="controls">
+        <button type="button" id="prev-question" disabled>上一題</button>
+        <button type="button" id="next-question" disabled>下一題</button>
+        <button type="button" id="reset-question">重設本題</button>
+      </div>
+    </div>
+
+    <article class="panel" id="panel-single-8" data-qid="single-8" aria-labelledby="title-single-8">
+      <header class="panel-head">
+        <h2 id="title-single-8">從燃燒分析與凝固點下降判定分子式</h2>
+      </header>
+      <section class="section">
+        <h3>原題（單選）</h3>
+        <div class="question-box">
+          <p>含碳、氫和氧三元素的某化合物 1.00 克，當完全燃燒後，得到二氧化碳 1.47 克及水 0.60 克。當此化合物 0.50 克溶於 50.0 克的苯中，溶液的凝固點下降 0.85°C，則此化合物的分子式為：（已知苯的莫耳凝固點下降常數為 5.10°C/m）</p>
+          <ol class="options" type="A">
+            <li>CH₂O</li>
+            <li>CH₄O</li>
+            <li>C₃H₆O₃</li>
+            <li>C₂H₄O₂</li>
+            <li>C₂H₆O</li>
+          </ol>
+        </div>
+        <p class="source">20261122_練習1.jpg，第 147 頁</p>
+      </section>
+      <section class="section">
+        <h3>讀題切入點</h3>
+        <p class="insight">用燃燒產物求各元素的原子莫耳比，得到最簡式。凝固點下降可以用來求溶質的莫耳質量。把莫耳質量除以每莫耳最簡式單位的質量，就能知道一個分子含幾個最簡式單位。</p>
+      </section>
+      <section class="section">
+        <h3>逐步推導</h3>
+        <ol class="solution-steps">
+          <li class="step">由二氧化碳求碳的莫耳數。n(C) = 1.47 ÷ 44.0 = 0.03341 mol。</li>
+          <li class="step step-hidden">由水求氫原子的莫耳數。n(H) = 2 × (0.60 ÷ 18.0) = 0.06667 mol，計算水的氫原子數時要乘以 2。</li>
+          <li class="step step-hidden">由樣品質量扣除碳、氫的質量，得到氧的質量。m(O) = 1.00 − 12.0 × 0.03341 − 1.0 × 0.06667 ≈ 0.5324 g，故 n(O) ≈ 0.5324 ÷ 16.0 ≈ 0.03328 mol。</li>
+          <li class="step step-hidden">以最小莫耳數 0.03328 mol 為基準，C:H:O ≈ 1.004:2.003:1，考慮燃燒數據的有效位數後為 1:2:1。最簡式是 CH₂O，最簡式量為 30.0 g/mol。</li>
+          <li class="step step-hidden"><span>凝固點下降公式為 ΔT<sub>f</sub> = K<sub>f</sub>m。質量莫耳濃度 m = 0.85 ÷ 5.10 ≈ 0.1667 mol/kg。苯的質量是 0.0500 kg，因此溶質 n = (0.85 ÷ 5.10) × 0.0500 ≈ 0.008333 mol。</span></li>
+          <li class="step step-hidden">溶質莫耳質量 M = 0.50 ÷ 0.008333 ≈ 60.0 g/mol。60.0 ÷ 30.0 = 2，所以分子式含兩個 CH₂O，為 C₂H₄O₂。</li>
+          <li class="step step-hidden"><span>代回 C₂H₄O₂ 檢查。0.50 g 約為 0.008333 mol，溶於 0.0500 kg 苯後，ΔT<sub>f</sub> ≈ 5.10 × (0.008333 ÷ 0.0500) ≈ 0.85 °C。1.00 g 樣品燃燒應得 CO₂ 約 1.47 g、H₂O 0.600 g，也與題目相符。</span></li>
+        </ol>
+        <div class="step-controls">
+          <button type="button" data-action="prev-step" disabled>上一步</button>
+          <button type="button" class="primary" data-action="next-step">下一步</button>
+          <button type="button" data-action="show-all">展開全部</button>
+        </div>
+      </section>
+      <section class="section">
+        <h3>原題答案與選項分析</h3>
+        <div class="original-answer answer-box">
+          <p class="answer-title">已驗證答案　（D）C₂H₄O₂</p>
+          <p>燃燒分析得最簡式 CH₂O。由凝固點下降求出的莫耳質量約為 60.0 g/mol，相當於每莫耳 CH₂O 最簡式單位質量的 2 倍。</p>
+          <ul class="analysis">
+            <li><strong>(A) CH₂O</strong> 是最簡式，但式量約 30.0 g/mol，與實測莫耳質量不符。</li>
+            <li><strong>(B) CH₄O</strong> 的 C:H 原子比是 1:4，與分析結果的 1:2 不符。</li>
+            <li><strong>(C) C₃H₆O₃</strong> 的最簡式也是 CH₂O，但莫耳質量約 90.0 g/mol，不符實測結果。</li>
+            <li><strong>(D) C₂H₄O₂</strong> 的元素比為 1:2:1，莫耳質量為 60.0 g/mol，符合兩種實驗結果。</li>
+            <li><strong>(E) C₂H₆O</strong> 的 C:H:O 原子比與燃燒分析結果不符。</li>
+          </ul>
+        </div>
+      </section>
+      <section class="section">
+        <h3>注意事項</h3>
+        <ul class="pitfalls">
+          <li>每個 H₂O 含 2 個氫原子，每個 CO₂ 含 1 個碳原子。換算原子的莫耳數時要乘上對應的原子個數。</li>
+          <li>燃燒時供應的氧氣也會進入產物。樣品原有的氧質量應用樣品總質量減去碳和氫的質量求得。</li>
+          <li>用溶劑的公斤數計算質量莫耳濃度。本題假設溶質在苯中以單分子形式存在。</li>
+        </ul>
+      </section>
+      <section class="section">
+        <div class="practice-card">
+          <h3>變化練習</h3>
+          <p class="practice-stem">將分子式為 C₃H₆O₃ 的溶質 0.900 g 溶於苯 100.0 g，假設溶質在稀溶液中以單分子形式存在。苯的莫耳凝固點下降常數 K<sub>f</sub> = 5.10 °C/m。求凝固點下降量 ΔT<sub>f</sub> 的正值。</p>
+          <form data-qid="single-8" novalidate>
+            <div class="practice-form-fields">
+              <label for="answer-single-8">你的答案</label>
+              <div class="number-row">
+                <input id="answer-single-8" name="numeric-answer" type="number" step="any" inputmode="decimal" aria-describedby="unit-single-8 hint-single-8">
+                <span class="unit" id="unit-single-8">°C</span>
+              </div>
+              <p class="grading-hint" id="hint-single-8">數值容許誤差 ±0.005 °C</p>
+              <button class="primary" type="submit" data-action="submit-practice">送出答案</button>
+              <button type="button" data-action="retry-practice" hidden>重新作答</button>
+            </div>
+            <p class="feedback" role="status" aria-live="polite"></p>
+            <div class="practice-solution" hidden>
+              <h4>答案與解析</h4>
+              <p>ΔT<sub>f</sub> = 0.510 °C。</p>
+              <ol class="practice-steps">
+                <li class="step">C₃H₆O₃ 的莫耳質量為 90.0 g/mol，故溶質莫耳數為 0.900 ÷ 90.0 = 0.0100 mol。</li>
+                <li class="step">苯為 0.1000 kg，質量莫耳濃度 m = 0.0100 ÷ 0.1000 = 0.100 mol/kg。</li>
+                <li class="step"><span>ΔT<sub>f</sub> = K<sub>f</sub>m = 5.10 × 0.100 = 0.510 °C。這是下降量的正值。</span></li>
+              </ol>
+            </div>
+          </form>
+        </div>
+      </section>
+    </article>
+  </main>
+  <script>
+    'use strict';
+    const panel = document.getElementById('panel-single-8');
+    const steps = [...panel.querySelectorAll('.solution-steps .step')];
+    const state = { step: 1, correct: false };
+    const previousStep = panel.querySelector('[data-action="prev-step"]');
+    const nextStep = panel.querySelector('[data-action="next-step"]');
+    const showAll = panel.querySelector('[data-action="show-all"]');
+    const form = panel.querySelector('form');
+    const input = form.elements.namedItem('numeric-answer');
+    const feedback = form.querySelector('.feedback');
+    const solution = form.querySelector('.practice-solution');
+    const submitPractice = form.querySelector('[data-action="submit-practice"]');
+    const retryPractice = form.querySelector('[data-action="retry-practice"]');
+
+    function updateSteps() {
+      steps.forEach((step, index) => step.classList.toggle('step-hidden', index >= state.step));
+      previousStep.disabled = state.step === 1;
+      nextStep.disabled = state.step === steps.length;
+      showAll.textContent = state.step === steps.length ? '已展開全部' : '展開全部';
+    }
+
+    function updateCompletion() {
+      document.getElementById('completion-count').textContent = state.correct ? '1' : '0';
+    }
+
+    function resetPractice() {
+      form.reset();
+      input.readOnly = false;
+      feedback.textContent = '';
+      feedback.removeAttribute('data-state');
+      solution.hidden = true;
+      submitPractice.hidden = false;
+      retryPractice.hidden = true;
+      state.correct = false;
+      updateCompletion();
+    }
+
+    panel.addEventListener('click', event => {
+      const button = event.target.closest('button[data-action]');
+      if (!button) return;
+      if (button.dataset.action === 'prev-step') state.step = Math.max(1, state.step - 1);
+      if (button.dataset.action === 'next-step') state.step = Math.min(steps.length, state.step + 1);
+      if (button.dataset.action === 'show-all') state.step = steps.length;
+      updateSteps();
+    });
+
+    retryPractice.addEventListener('click', () => {
+      resetPractice();
+      input.focus();
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (input.readOnly) return;
+      const value = input.valueAsNumber;
+      if (!Number.isFinite(value)) {
+        feedback.dataset.state = 'empty';
+        feedback.textContent = '請先輸入答案，再送出。';
+        input.focus();
+        return;
+      }
+      const answer = 0.510;
+      const tolerance = 0.005;
+      state.correct = value >= answer - tolerance && value <= answer + tolerance;
+      feedback.dataset.state = state.correct ? 'correct' : 'wrong';
+      feedback.textContent = state.correct ? '答對了！可以查看解析。' : '答案尚未正確，請查看解析找出問題。';
+      solution.hidden = false;
+      input.readOnly = true;
+      submitPractice.hidden = true;
+      retryPractice.hidden = false;
+      retryPractice.focus();
+      updateCompletion();
+    });
+
+    document.getElementById('reset-question').addEventListener('click', () => {
+      state.step = 1;
+      resetPractice();
+      updateSteps();
+    });
+
+    updateSteps();
+  </script>
+</body>
+</html>

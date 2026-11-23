@@ -1,3 +1,7 @@
+## Coding standards
+
+When editing HTML that contains math or chemical formulas, follow [CODING_STANDARD.md](CODING_STANDARD.md).
+
 ## Agent skills
 
 ### Issue tracker

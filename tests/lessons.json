@@ -180,6 +180,328 @@
           "tolerance": "0.01"
         }
       ]
+    },
+    {
+      "path": "grade_11/math/上學期段考2/上學期段考2_互動解題.html",
+      "questions": [
+        {
+          "id": "multiple-2",
+          "type": "multiple_choice",
+          "correct": [
+            "1",
+            "3",
+            "4"
+          ],
+          "wrong": [
+            "2",
+            "5"
+          ],
+          "partial": [
+            "1"
+          ]
+        },
+        {
+          "id": "fill-B",
+          "type": "numeric",
+          "correct": "-2",
+          "wrong": "2",
+          "unit": "無單位",
+          "tolerance": "容許誤差 0"
+        },
+        {
+          "id": "fill-C",
+          "type": "numeric",
+          "correct": "0.125",
+          "wrong": "8",
+          "unit": "無單位",
+          "tolerance": "容許誤差 0"
+        },
+        {
+          "id": "fill-D",
+          "type": "numeric",
+          "correct": "2",
+          "wrong": "-1",
+          "unit": "無單位",
+          "tolerance": "容許誤差 0"
+        },
+        {
+          "id": "fill-E",
+          "type": "multiple_choice",
+          "correct": [
+            "2",
+            "3"
+          ],
+          "wrong": [
+            "1",
+            "4"
+          ],
+          "partial": [
+            "2"
+          ]
+        },
+        {
+          "id": "fill-G",
+          "type": "numeric",
+          "correct": "2",
+          "wrong": "36",
+          "unit": "無單位",
+          "tolerance": "容許誤差 0"
+        },
+        {
+          "id": "fill-H",
+          "type": "numeric",
+          "correct": "100",
+          "wrong": "10",
+          "unit": "倍",
+          "tolerance": "容許誤差 0"
+        },
+        {
+          "id": "fill-K",
+          "type": "numeric",
+          "correct": "5",
+          "wrong": "4",
+          "unit": "小時",
+          "tolerance": "容許誤差 0"
+        },
+        {
+          "id": "fill-L",
+          "type": "numeric",
+          "correct": "7",
+          "wrong": "6",
+          "unit": "天",
+          "tolerance": "容許誤差 0"
+        },
+        {
+          "id": "fill-M",
+          "type": "numeric",
+          "correct": "1000",
+          "wrong": "3",
+          "unit": "倍",
+          "tolerance": "容許誤差 0"
+        },
+        {
+          "id": "fill-N",
+          "type": "numeric",
+          "correct": "15",
+          "wrong": "25",
+          "unit": "無單位",
+          "tolerance": "容許誤差 0"
+        },
+        {
+          "id": "fill-O",
+          "type": "numeric",
+          "correct": "30",
+          "wrong": "31",
+          "unit": "項",
+          "tolerance": "容許誤差 0"
+        }
+      ]
+    },
+    {
+      "path": "grade_11/chemistry/上學期段考2/20261206_段考2_互動解題.html",
+      "questions": [
+        {
+          "id": "single-1",
+          "type": "single_choice",
+          "correct": [
+            "A"
+          ],
+          "wrong": [
+            "B"
+          ]
+        },
+        {
+          "id": "single-5",
+          "type": "numeric",
+          "correct": "29.4",
+          "wrong": "30",
+          "unit": "mmHg",
+          "tolerance": "0.05"
+        },
+        {
+          "id": "single-6",
+          "type": "single_choice",
+          "correct": [
+            "B"
+          ],
+          "wrong": [
+            "C"
+          ]
+        },
+        {
+          "id": "single-8",
+          "type": "single_choice",
+          "correct": [
+            "B"
+          ],
+          "wrong": [
+            "A"
+          ]
+        },
+        {
+          "id": "single-10",
+          "type": "numeric",
+          "correct": "16",
+          "wrong": "48",
+          "unit": "mmHg",
+          "tolerance": "0.1"
+        },
+        {
+          "id": "single-11",
+          "type": "single_choice",
+          "correct": [
+            "B"
+          ],
+          "wrong": [
+            "A"
+          ]
+        },
+        {
+          "id": "single-12",
+          "type": "numeric",
+          "correct": "15",
+          "wrong": "10",
+          "unit": "g",
+          "tolerance": "0.01"
+        },
+        {
+          "id": "single-13",
+          "type": "numeric",
+          "correct": "200",
+          "wrong": "100",
+          "unit": "g/mol",
+          "tolerance": "0.1"
+        },
+        {
+          "id": "single-14",
+          "type": "single_choice",
+          "correct": [
+            "C"
+          ],
+          "wrong": [
+            "D"
+          ]
+        },
+        {
+          "id": "single-16",
+          "type": "single_choice",
+          "correct": [
+            "C"
+          ],
+          "wrong": [
+            "B"
+          ]
+        },
+        {
+          "id": "single-17",
+          "type": "single_choice",
+          "correct": [
+            "B"
+          ],
+          "wrong": [
+            "A"
+          ]
+        },
+        {
+          "id": "single-19",
+          "type": "single_choice",
+          "correct": [
+            "B"
+          ],
+          "wrong": [
+            "A"
+          ]
+        },
+        {
+          "id": "single-20",
+          "type": "single_choice",
+          "correct": [
+            "A"
+          ],
+          "wrong": [
+            "B"
+          ]
+        },
+        {
+          "id": "single-21",
+          "type": "single_choice",
+          "correct": [
+            "B"
+          ],
+          "wrong": [
+            "A"
+          ]
+        },
+        {
+          "id": "single-23",
+          "type": "single_choice",
+          "correct": [
+            "C"
+          ],
+          "wrong": [
+            "D"
+          ]
+        },
+        {
+          "id": "multiple-25",
+          "type": "multiple_choice",
+          "correct": [
+            "A",
+            "C",
+            "D"
+          ],
+          "wrong": [
+            "B",
+            "E"
+          ],
+          "partial": [
+            "A",
+            "C"
+          ]
+        },
+        {
+          "id": "multiple-27",
+          "type": "single_choice",
+          "correct": [
+            "B"
+          ],
+          "wrong": [
+            "A"
+          ]
+        },
+        {
+          "id": "multiple-28",
+          "type": "multiple_choice",
+          "correct": [
+            "A",
+            "B",
+            "C"
+          ],
+          "wrong": [
+            "D"
+          ],
+          "partial": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "id": "multiple-30",
+          "type": "multiple_choice",
+          "correct": [
+            "A",
+            "B",
+            "C"
+          ],
+          "wrong": [
+            "D"
+          ],
+          "partial": [
+            "B",
+            "C"
+          ]
+        }
+      ]
     }
   ]
 }

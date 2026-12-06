@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="高二數學段考錯題互動解題教材" />
+    <title>上學期段考 2｜互動解題</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #182a38;
+        --muted: #60727e;
+        --line: #d9e2e5;
+        --paper: #fff;
+        --canvas: #f2f6f5;
+        --accent: #086e67;
+        --soft: #e3f2ef;
+        --gold: #ac7115;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Noto Sans TC",
+          "Microsoft JhengHei",
+          sans-serif;
+        color: var(--ink);
+        background: var(--canvas);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #e6a932;
+        outline-offset: 2px;
+      }
+      .shell {
+        max-width: 1080px;
+        margin: auto;
+        padding: 32px 22px 64px;
+      }
+      .mast {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 22px;
+      }
+      .eyebrow {
+        color: var(--accent);
+        font-size: 0.82rem;
+        font-weight: 750;
+        letter-spacing: 0.08em;
+      }
+      .mast h1 {
+        font-size: clamp(1.65rem, 4vw, 2.45rem);
+        margin: 0.25rem 0;
+      }
+      .mast p {
+        color: var(--muted);
+        margin: 0;
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        flex-wrap: wrap;
+        margin: 18px 0;
+      }
+      .toolbar button,
+      .controls button {
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: white;
+        color: var(--ink);
+        padding: 9px 13px;
+      }
+      .toolbar button:hover,
+      .controls button:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .progress {
+        color: var(--muted);
+        margin-left: auto;
+        font-size: 0.9rem;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 235px minmax(0, 1fr);
+        gap: 22px;
+        align-items: start;
+      }
+      .nav {
+        position: sticky;
+        top: 16px;
+        display: grid;
+        gap: 6px;
+      }
+      .nav button {
+        text-align: left;
+        border: 1px solid transparent;
+        background: transparent;
+        border-radius: 8px;
+        padding: 9px 11px;
+        color: #38505d;
+      }
+      .nav button[aria-current="page"] {
+        background: var(--soft);
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .panel {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        overflow: hidden;
+      }
+      .panel[hidden] {
+        display: none;
+      }
+      .panel-head {
+        padding: 22px 25px;
+        background: #f9fbfa;
+        border-bottom: 1px solid var(--line);
+      }
+      .panel-head h2 {
+        margin: 4px 0;
+        font-size: 1.45rem;
+      }
+      .kicker,
+      .source {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .section {
+        padding: 20px 25px;
+        border-bottom: 1px solid var(--line);
+      }
+      .section:last-child {
+        border-bottom: 0;
+      }
+      .section h3 {
+        font-size: 1rem;
+        margin: 0 0 12px;
+      }
+      .question-box,
+      .answer-box,
+      .practice-card {
+        background: #f7faf9;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 16px;
+        line-height: 1.85;
+      }
+      .source {
+        margin: 10px 0 0;
+      }
+      .step {
+        line-height: 1.9;
+        margin: 0 0 9px;
+      }
+      .step.hidden {
+        display: none;
+      }
+      .answer-box {
+        background: #eef7f3;
+        border-color: #cbe3d9;
+      }
+      .answer-title {
+        font-weight: 750;
+        color: var(--accent);
+        margin: 0;
+      }
+      .answer-text {
+        font-size: 1.08rem;
+        font-weight: 650;
+      }
+      .analysis,
+      .pitfalls {
+        padding-left: 1.3em;
+        line-height: 1.85;
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 13px;
+      }
+      .controls .primary {
+        background: var(--accent);
+        color: white;
+        border-color: var(--accent);
+      }
+      .controls .primary:hover {
+        background: #075a54;
+        color: white;
+      }
+      .practice-card {
+        background: #fffaf0;
+        border-color: #eadcb9;
+      }
+      .practice-card h3 {
+        color: #775313;
+      }
+      .practice-options {
+        border: 0;
+        padding: 0;
+        margin: 12px 0;
+        display: grid;
+        gap: 8px;
+      }
+      .practice-option {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 9px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: white;
+      }
+      .practice-option input {
+        margin-top: 5px;
+      }
+      .input-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .input-row input {
+        max-width: 180px;
+        padding: 9px;
+        border: 1px solid #9eafb6;
+        border-radius: 8px;
+      }
+      .unit,
+      .grading-hint {
+        color: var(--muted);
+      }
+      .feedback {
+        min-height: 1.4em;
+        margin-top: 10px;
+      }
+      .feedback[data-state="correct"] {
+        color: #13754e;
+      }
+      .feedback[data-state="wrong"] {
+        color: #a64136;
+      }
+      .practice-solution {
+        margin-top: 14px;
+        padding: 14px;
+        background: white;
+        border-radius: 8px;
+      }
+      .practice-solution[hidden] {
+        display: none;
+      }
+      .practice-solution h4 {
+        margin: 0 0 6px;
+      }
+      .math {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      .math math {
+        font-size: 1.04em;
+        max-width: 100%;
+        height: auto;
+      }
+      .question-box,
+      .answer-box,
+      .practice-card {
+        overflow-wrap: anywhere;
+        min-width: 0;
+      }
+      .skip {
+        position: absolute;
+        left: -10000px;
+      }
+      .skip:focus {
+        left: 12px;
+        top: 12px;
+        background: white;
+        padding: 8px;
+        z-index: 2;
+      }
+      .tag {
+        font-size: 0.8rem;
+        color: var(--accent);
+      }
+      @media (max-width: 760px) {
+        .shell {
+          padding: 20px 12px 40px;
+        }
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .nav {
+          position: static;
+          display: flex;
+          overflow: auto;
+          padding-bottom: 5px;
+        }
+        .nav button {
+          white-space: nowrap;
+        }
+        .section,
+        .panel-head {
+          padding: 17px;
+        }
+        .progress {
+          width: 100%;
+          margin-left: 0;
+        }
+      }
+      @media print {
+        body {
+          background: white;
+        }
+        .shell {
+          max-width: none;
+          padding: 0;
+        }
+        .mast,
+        .toolbar,
+        .nav,
+        .controls {
+          display: none !important;
+        }
+        .layout {
+          display: block;
+        }
+        .panel,
+        .panel[hidden] {
+          display: block !important;
+          border: 0;
+          break-after: page;
+        }
+        .panel-head,
+        .section {
+          padding: 10px 0;
+          background: white;
+        }
+        .step.hidden {
+          display: list-item;
+        }
+        .practice-solution {
+          display: block !important;
+        }
+        .practice-solution[hidden] {
+          display: block !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#panels">跳到題目內容</a>
+    <main class="shell">
+      <header class="mast">
+        <span class="eyebrow">高二數學・第一學期</span>
+        <h1>第二次段考｜互動解題</h1>
+        <p>逐題整理讀題方法、推導與變化練習。</p>
+      </header>
+      <div class="toolbar">
+        <button id="prev-question" type="button">上一題</button
+        ><button id="next-question" type="button">下一題</button
+        ><button id="reset-question" type="button">重設本題</button
+        ><span class="progress" id="progress-copy"></span
+        ><span class="progress">練習答對 <b id="completion-count">0</b> / 12</span>
+      </div>
+      <div class="layout">
+        <nav id="question-nav" class="nav" aria-label="題目導覽"></nav>
+        <div id="panels"></div>
+      </div>
+    </main>
+    <script type="application/json" id="lesson-data">
+      [
+        {
+          "id": "multiple-2",
+          "questionVersion": 1,
+          "type": "multiple_choice",
+          "number": "2",
+          "source": { "file": "20261205_段考2_01.jpg", "page": 1 },
+          "stem": "坐標平面上，已知 \u003cspan class=\"math\" data-latex=\"y=7^x\">\u003cmath>\u003cmrow>\u003cmi>y\u003c/mi>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmn>7\u003c/mn>\u003cmi>x\u003c/mi>\u003c/msup>\u003c/mrow>\u003c/math>\u003c/span> 與 \u003cspan class=\"math\" data-latex=\"y=5\">\u003cmath>\u003cmrow>\u003cmi>y\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>5\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 的交點為 \u003cspan class=\"math\" data-latex=\"A(a,5)\">\u003cmath>\u003cmrow>\u003cmi>A\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>a\u003c/mi>\u003cmo separator=\"true\">,\u003c/mo>\u003cmn>5\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span>，\u003cspan class=\"math\" data-latex=\"y=6^x\">\u003cmath>\u003cmrow>\u003cmi>y\u003c/mi>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmn>6\u003c/mn>\u003cmi>x\u003c/mi>\u003c/msup>\u003c/mrow>\u003c/math>\u003c/span> 與 \u003cspan class=\"math\" data-latex=\"y=5\">\u003cmath>\u003cmrow>\u003cmi>y\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>5\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 的交點為 \u003cspan class=\"math\" data-latex=\"B(b,5)\">\u003cmath>\u003cmrow>\u003cmi>B\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>b\u003c/mi>\u003cmo separator=\"true\">,\u003c/mo>\u003cmn>5\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span>，\u003cspan class=\"math\" data-latex=\"y=7^x\">\u003cmath>\u003cmrow>\u003cmi>y\u003c/mi>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmn>7\u003c/mn>\u003cmi>x\u003c/mi>\u003c/msup>\u003c/mrow>\u003c/math>\u003c/span> 與 \u003cspan class=\"math\" data-latex=\"y=\\frac15\">\u003cmath>\u003cmrow>\u003cmi>y\u003c/mi>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>5\u003c/mn>\u003c/mfrac>\u003c/mrow>\u003c/math>\u003c/span> 的交點為 \u003cspan class=\"math\" data-latex=\"C(c,\\frac15)\">\u003cmath>\u003cmrow>\u003cmi>C\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>c\u003c/mi>\u003cmo separator=\"true\">,\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>5\u003c/mn>\u003c/mfrac>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span>，\u003cspan class=\"math\" data-latex=\"y=6^x\">\u003cmath>\u003cmrow>\u003cmi>y\u003c/mi>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmn>6\u003c/mn>\u003cmi>x\u003c/mi>\u003c/msup>\u003c/mrow>\u003c/math>\u003c/span> 與 \u003cspan class=\"math\" data-latex=\"y=\\frac15\">\u003cmath>\u003cmrow>\u003cmi>y\u003c/mi>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>5\u003c/mn>\u003c/mfrac>\u003c/mrow>\u003c/math>\u003c/span> 的交點為 \u003cspan class=\"math\" data-latex=\"D(d,\\frac15)\">\u003cmath>\u003cmrow>\u003cmi>D\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>d\u003c/mi>\u003cmo separator=\"true\">,\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>5\u003c/mn>\u003c/mfrac>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span>，請選出所有正確的選項。（每題至少有一選項正確。）",
+          "options": {
+            "1": "\u003cspan class=\"math\" data-latex=\"a&gt;b\">\u003cmath>\u003cmrow>\u003cmi>a\u003c/mi>\u003cmo>&gt;\u003c/mo>\u003cmi>b\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>",
+            "2": "\u003cspan class=\"math\" data-latex=\"c&gt;d\">\u003cmath>\u003cmrow>\u003cmi>c\u003c/mi>\u003cmo>&gt;\u003c/mo>\u003cmi>d\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>",
+            "3": "\u003cspan class=\"math\" data-latex=\"\\overline{AB}=\\overline{CD}\">\u003cmath>\u003cmrow>\u003cmover accent=\"true\">\u003cmrow>\u003cmi>A\u003c/mi>\u003cmi>B\u003c/mi>\u003c/mrow>\u003cmo stretchy=\"true\">‾\u003c/mo>\u003c/mover>\u003cmo>=\u003c/mo>\u003cmover accent=\"true\">\u003cmrow>\u003cmi>C\u003c/mi>\u003cmi>D\u003c/mi>\u003c/mrow>\u003cmo stretchy=\"true\">‾\u003c/mo>\u003c/mover>\u003c/mrow>\u003c/math>\u003c/span>",
+            "4": "\u003cspan class=\"math\" data-latex=\"\\overline{AD}=\\overline{BC}\">\u003cmath>\u003cmrow>\u003cmover accent=\"true\">\u003cmrow>\u003cmi>A\u003c/mi>\u003cmi>D\u003c/mi>\u003c/mrow>\u003cmo stretchy=\"true\">‾\u003c/mo>\u003c/mover>\u003cmo>=\u003c/mo>\u003cmover accent=\"true\">\u003cmrow>\u003cmi>B\u003c/mi>\u003cmi>C\u003c/mi>\u003c/mrow>\u003cmo stretchy=\"true\">‾\u003c/mo>\u003c/mover>\u003c/mrow>\u003c/math>\u003c/span>",
+            "5": "\u003cspan class=\"math\" data-latex=\"m_{\\overline{AC}}&lt;m_{\\overline{BD}}\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>m\u003c/mi>\u003cmover accent=\"true\">\u003cmrow>\u003cmi>A\u003c/mi>\u003cmi>C\u003c/mi>\u003c/mrow>\u003cmo stretchy=\"true\">‾\u003c/mo>\u003c/mover>\u003c/msub>\u003cmo>&lt;\u003c/mo>\u003cmsub>\u003cmi>m\u003c/mi>\u003cmover accent=\"true\">\u003cmrow>\u003cmi>B\u003c/mi>\u003cmi>D\u003c/mi>\u003c/mrow>\u003cmo stretchy=\"true\">‾\u003c/mo>\u003c/mover>\u003c/msub>\u003c/mrow>\u003c/math>\u003c/span>（\u003cspan class=\"math\" data-latex=\"m\">\u003cmath>\u003cmi>m\u003c/mi>\u003c/math>\u003c/span> 是斜率）"
+          },
+          "requiredSelections": null,
+          "diagram": null,
+          "uncertainties": [],
+          "solution": {
+            "id": "multiple-2",
+            "questionVersion": 1,
+            "topic": "指數函數交點與線段長",
+            "insight": "先找兩個正的橫坐標，再利用倒數高度得到兩個負的橫坐標。線段長和斜率都能從水平、垂直距離看出。",
+            "steps": [
+              "由 \u003cspan class=\"math\" data-latex=\"7^a=5\">\u003cmath>\u003cmrow>\u003cmsup>\u003cmn>7\u003c/mn>\u003cmi>a\u003c/mi>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmn>5\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 得 \u003cspan class=\"math\" data-latex=\"a&gt;0\">\u003cmath>\u003cmrow>\u003cmi>a\u003c/mi>\u003cmo>&gt;\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。同一個正指數 \u003cspan class=\"math\" data-latex=\"a\">\u003cmath>\u003cmi>a\u003c/mi>\u003c/math>\u003c/span> 下，\u003cspan class=\"math\" data-latex=\"6^a&lt;7^a=5\">\u003cmath>\u003cmrow>\u003cmsup>\u003cmn>6\u003c/mn>\u003cmi>a\u003c/mi>\u003c/msup>\u003cmo>&lt;\u003c/mo>\u003cmsup>\u003cmn>7\u003c/mn>\u003cmi>a\u003c/mi>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmn>5\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，而 \u003cspan class=\"math\" data-latex=\"6^x\">\u003cmath>\u003cmsup>\u003cmn>6\u003c/mn>\u003cmi>x\u003c/mi>\u003c/msup>\u003c/math>\u003c/span> 遞增，所以要達到 \u003cspan class=\"math\" data-latex=\"5\">\u003cmath>\u003cmn>5\u003c/mn>\u003c/math>\u003c/span> 必須有 \u003cspan class=\"math\" data-latex=\"b&gt;a\">\u003cmath>\u003cmrow>\u003cmi>b\u003c/mi>\u003cmo>&gt;\u003c/mo>\u003cmi>a\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "由 \u003cspan class=\"math\" data-latex=\"7^{-a}=1/5\">\u003cmath>\u003cmrow>\u003cmsup>\u003cmn>7\u003c/mn>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\" lspace=\"0em\" rspace=\"0em\">−\u003c/mo>\u003cmi>a\u003c/mi>\u003c/mrow>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmn>1\u003c/mn>\u003cmi>/\u003c/mi>\u003cmn>5\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 和 \u003cspan class=\"math\" data-latex=\"6^{-b}=1/5\">\u003cmath>\u003cmrow>\u003cmsup>\u003cmn>6\u003c/mn>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\" lspace=\"0em\" rspace=\"0em\">−\u003c/mo>\u003cmi>b\u003c/mi>\u003c/mrow>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmn>1\u003c/mn>\u003cmi>/\u003c/mi>\u003cmn>5\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 得 \u003cspan class=\"math\" data-latex=\"c=-a\">\u003cmath>\u003cmrow>\u003cmi>c\u003c/mi>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmi>a\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"d=-b\">\u003cmath>\u003cmrow>\u003cmi>d\u003c/mi>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmi>b\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>，所以 \u003cspan class=\"math\" data-latex=\"c&gt;d\">\u003cmath>\u003cmrow>\u003cmi>c\u003c/mi>\u003cmo>&gt;\u003c/mo>\u003cmi>d\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "\u003cspan class=\"math\" data-latex=\"AB\">\u003cmath>\u003cmrow>\u003cmi>A\u003c/mi>\u003cmi>B\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span> 和 \u003cspan class=\"math\" data-latex=\"CD\">\u003cmath>\u003cmrow>\u003cmi>C\u003c/mi>\u003cmi>D\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span> 都是水平線段，長皆為 \u003cspan class=\"math\" data-latex=\"b-a\">\u003cmath>\u003cmrow>\u003cmi>b\u003c/mi>\u003cmo>−\u003c/mo>\u003cmi>a\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>。\u003cspan class=\"math\" data-latex=\"AD\">\u003cmath>\u003cmrow>\u003cmi>A\u003c/mi>\u003cmi>D\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span> 和 \u003cspan class=\"math\" data-latex=\"BC\">\u003cmath>\u003cmrow>\u003cmi>B\u003c/mi>\u003cmi>C\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span> 的水平距離都是 \u003cspan class=\"math\" data-latex=\"a+b\">\u003cmath>\u003cmrow>\u003cmi>a\u003c/mi>\u003cmo>+\u003c/mo>\u003cmi>b\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>、垂直距離都是 \u003cspan class=\"math\" data-latex=\"\\frac{24}{5}\">\u003cmath>\u003cmfrac>\u003cmn>24\u003c/mn>\u003cmn>5\u003c/mn>\u003c/mfrac>\u003c/math>\u003c/span>，所以兩條斜線段也等長。",
+              "從下往上看，\u003cspan class=\"math\" data-latex=\"AC\">\u003cmath>\u003cmrow>\u003cmi>A\u003c/mi>\u003cmi>C\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span> 和 \u003cspan class=\"math\" data-latex=\"BD\">\u003cmath>\u003cmrow>\u003cmi>B\u003c/mi>\u003cmi>D\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span> 的上升量皆為 \u003cspan class=\"math\" data-latex=\"\\frac{24}{5}\">\u003cmath>\u003cmfrac>\u003cmn>24\u003c/mn>\u003cmn>5\u003c/mn>\u003c/mfrac>\u003c/math>\u003c/span>，水平距離分別為 \u003cspan class=\"math\" data-latex=\"2a\">\u003cmath>\u003cmrow>\u003cmn>2\u003c/mn>\u003cmi>a\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span> 和 \u003cspan class=\"math\" data-latex=\"2b\">\u003cmath>\u003cmrow>\u003cmn>2\u003c/mn>\u003cmi>b\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>，故 \u003cspan class=\"math\" data-latex=\"m_{AC}=\\frac{12}{5a}&gt;\\frac{12}{5b}=m_{BD}\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>m\u003c/mi>\u003cmrow>\u003cmi>A\u003c/mi>\u003cmi>C\u003c/mi>\u003c/mrow>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>12\u003c/mn>\u003cmrow>\u003cmn>5\u003c/mn>\u003cmi>a\u003c/mi>\u003c/mrow>\u003c/mfrac>\u003cmo>&gt;\u003c/mo>\u003cmfrac>\u003cmn>12\u003c/mn>\u003cmrow>\u003cmn>5\u003c/mn>\u003cmi>b\u003c/mi>\u003c/mrow>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmsub>\u003cmi>m\u003c/mi>\u003cmrow>\u003cmi>B\u003c/mi>\u003cmi>D\u003c/mi>\u003c/mrow>\u003c/msub>\u003c/mrow>\u003c/math>\u003c/span>。"
+            ],
+            "answerStatus": "verified",
+            "answer": ["2", "3", "4"],
+            "answerText": "正確選項為（2）、（3）、（4）。",
+            "optionAnalysis": {
+              "1": "錯。由同高度的交點比較可得 \u003cspan class=\"math\" data-latex=\"a&lt;b\">\u003cmath>\u003cmrow>\u003cmi>a\u003c/mi>\u003cmo>&lt;\u003c/mo>\u003cmi>b\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "2": "對。\u003cspan class=\"math\" data-latex=\"c=-a&gt;-b=d\">\u003cmath>\u003cmrow>\u003cmi>c\u003c/mi>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmi>a\u003c/mi>\u003cmo>&gt;\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmi>b\u003c/mi>\u003cmo>=\u003c/mo>\u003cmi>d\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "3": "對。兩條水平線段長皆為 \u003cspan class=\"math\" data-latex=\"b-a\">\u003cmath>\u003cmrow>\u003cmi>b\u003c/mi>\u003cmo>−\u003c/mo>\u003cmi>a\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "4": "對。兩條斜線段的水平與垂直距離分別相等。",
+              "5": "錯。\u003cspan class=\"math\" data-latex=\"AC\">\u003cmath>\u003cmrow>\u003cmi>A\u003c/mi>\u003cmi>C\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span> 的水平距離較短，上升量相同，因此 \u003cspan class=\"math\" data-latex=\"m_{AC}&gt;m_{BD}\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>m\u003c/mi>\u003cmrow>\u003cmi>A\u003c/mi>\u003cmi>C\u003c/mi>\u003c/mrow>\u003c/msub>\u003cmo>&gt;\u003c/mo>\u003cmsub>\u003cmi>m\u003c/mi>\u003cmrow>\u003cmi>B\u003c/mi>\u003cmi>D\u003c/mi>\u003c/mrow>\u003c/msub>\u003c/mrow>\u003c/math>\u003c/span>。"
+            },
+            "pitfalls": ["上橫線表示線段長度。若用坐標差計算斜率，兩條線段都要以相同方向取差。"],
+            "notes": []
+          },
+          "practice": {
+            "type": "multiple_choice",
+            "stem": "依序把 \u003cspan class=\"math\" data-latex=\"y=4^x\">\u003cmath>\u003cmrow>\u003cmi>y\u003c/mi>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmn>4\u003c/mn>\u003cmi>x\u003c/mi>\u003c/msup>\u003c/mrow>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"y=2^x\">\u003cmath>\u003cmrow>\u003cmi>y\u003c/mi>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmn>2\u003c/mn>\u003cmi>x\u003c/mi>\u003c/msup>\u003c/mrow>\u003c/math>\u003c/span> 與 \u003cspan class=\"math\" data-latex=\"y=16\">\u003cmath>\u003cmrow>\u003cmi>y\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>16\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 的交點記為 \u003cspan class=\"math\" data-latex=\"A(a,16)\">\u003cmath>\u003cmrow>\u003cmi>A\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>a\u003c/mi>\u003cmo separator=\"true\">,\u003c/mo>\u003cmn>16\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"B(b,16)\">\u003cmath>\u003cmrow>\u003cmi>B\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>b\u003c/mi>\u003cmo separator=\"true\">,\u003c/mo>\u003cmn>16\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span>，與 \u003cspan class=\"math\" data-latex=\"y=\\frac1{16}\">\u003cmath>\u003cmrow>\u003cmi>y\u003c/mi>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>16\u003c/mn>\u003c/mfrac>\u003c/mrow>\u003c/math>\u003c/span> 的交點記為 \u003cspan class=\"math\" data-latex=\"C(c,\\frac1{16})\">\u003cmath>\u003cmrow>\u003cmi>C\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>c\u003c/mi>\u003cmo separator=\"true\">,\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>16\u003c/mn>\u003c/mfrac>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"D(d,\\frac1{16})\">\u003cmath>\u003cmrow>\u003cmi>D\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>d\u003c/mi>\u003cmo separator=\"true\">,\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>16\u003c/mn>\u003c/mfrac>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span>。請選出所有成立的敘述。",
+            "options": {
+              "1": "\u003cspan class=\"math\" data-latex=\"a&lt;b\">\u003cmath>\u003cmrow>\u003cmi>a\u003c/mi>\u003cmo>&lt;\u003c/mo>\u003cmi>b\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>",
+              "2": "\u003cspan class=\"math\" data-latex=\"c&lt;d\">\u003cmath>\u003cmrow>\u003cmi>c\u003c/mi>\u003cmo>&lt;\u003c/mo>\u003cmi>d\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>",
+              "3": "\u003cspan class=\"math\" data-latex=\"\\overline{AB}=\\overline{CD}\">\u003cmath>\u003cmrow>\u003cmover accent=\"true\">\u003cmrow>\u003cmi>A\u003c/mi>\u003cmi>B\u003c/mi>\u003c/mrow>\u003cmo stretchy=\"true\">‾\u003c/mo>\u003c/mover>\u003cmo>=\u003c/mo>\u003cmover accent=\"true\">\u003cmrow>\u003cmi>C\u003c/mi>\u003cmi>D\u003c/mi>\u003c/mrow>\u003cmo stretchy=\"true\">‾\u003c/mo>\u003c/mover>\u003c/mrow>\u003c/math>\u003c/span>",
+              "4": "\u003cspan class=\"math\" data-latex=\"\\overline{AD}=\\overline{BC}\">\u003cmath>\u003cmrow>\u003cmover accent=\"true\">\u003cmrow>\u003cmi>A\u003c/mi>\u003cmi>D\u003c/mi>\u003c/mrow>\u003cmo stretchy=\"true\">‾\u003c/mo>\u003c/mover>\u003cmo>=\u003c/mo>\u003cmover accent=\"true\">\u003cmrow>\u003cmi>B\u003c/mi>\u003cmi>C\u003c/mi>\u003c/mrow>\u003cmo stretchy=\"true\">‾\u003c/mo>\u003c/mover>\u003c/mrow>\u003c/math>\u003c/span>",
+              "5": "\u003cspan class=\"math\" data-latex=\"m_{AC}&lt;m_{BD}\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>m\u003c/mi>\u003cmrow>\u003cmi>A\u003c/mi>\u003cmi>C\u003c/mi>\u003c/mrow>\u003c/msub>\u003cmo>&lt;\u003c/mo>\u003cmsub>\u003cmi>m\u003c/mi>\u003cmrow>\u003cmi>B\u003c/mi>\u003cmi>D\u003c/mi>\u003c/mrow>\u003c/msub>\u003c/mrow>\u003c/math>\u003c/span>"
+            },
+            "requiredSelections": null,
+            "answer": ["1", "3", "4"],
+            "answerText": "（1）、（3）、（4）",
+            "steps": [
+              "由指數值直接讀得 \u003cspan class=\"math\" data-latex=\"a=2\">\u003cmath>\u003cmrow>\u003cmi>a\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>2\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"b=4\">\u003cmath>\u003cmrow>\u003cmi>b\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>4\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"c=-2\">\u003cmath>\u003cmrow>\u003cmi>c\u003c/mi>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>2\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"d=-4\">\u003cmath>\u003cmrow>\u003cmi>d\u003c/mi>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>4\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，所以（1）成立，（2）不成立。",
+              "同一高度上的兩段皆長 \u003cspan class=\"math\" data-latex=\"2\">\u003cmath>\u003cmn>2\u003c/mn>\u003c/math>\u003c/span>；兩條斜線段的水平距離皆為 \u003cspan class=\"math\" data-latex=\"6\">\u003cmath>\u003cmn>6\u003c/mn>\u003c/math>\u003c/span>、垂直距離相等，所以（3）、（4）成立。",
+              "\u003cspan class=\"math\" data-latex=\"AC\">\u003cmath>\u003cmrow>\u003cmi>A\u003c/mi>\u003cmi>C\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"BD\">\u003cmath>\u003cmrow>\u003cmi>B\u003c/mi>\u003cmi>D\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span> 從下往上有相同的高度差，水平距離分別為 \u003cspan class=\"math\" data-latex=\"4\">\u003cmath>\u003cmn>4\u003c/mn>\u003c/math>\u003c/span> 與 \u003cspan class=\"math\" data-latex=\"8\">\u003cmath>\u003cmn>8\u003c/mn>\u003c/math>\u003c/span>，故 \u003cspan class=\"math\" data-latex=\"m_{AC}&gt;m_{BD}\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>m\u003c/mi>\u003cmrow>\u003cmi>A\u003c/mi>\u003cmi>C\u003c/mi>\u003c/mrow>\u003c/msub>\u003cmo>&gt;\u003c/mo>\u003cmsub>\u003cmi>m\u003c/mi>\u003cmrow>\u003cmi>B\u003c/mi>\u003cmi>D\u003c/mi>\u003c/mrow>\u003c/msub>\u003c/mrow>\u003c/math>\u003c/span>，（5）不成立。"
+            ]
+          }
+        },
+        {
+          "id": "fill-B",
+          "questionVersion": 1,
+          "type": "numeric",
+          "number": "B",
+          "source": { "file": "20261205_段考2_01.jpg", "page": 1 },
+          "stem": "求 \u003cspan class=\"math\" data-latex=\"3\\log_2\\sqrt5-\\frac12\\log_2 5-\\log_2 40\">\u003cmath>\u003cmrow>\u003cmn>3\u003c/mn>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmsqrt>\u003cmn>5\u003c/mn>\u003c/msqrt>\u003cmo>−\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>5\u003c/mn>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>40\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 的值。",
+          "options": {},
+          "requiredSelections": null,
+          "diagram": null,
+          "uncertainties": [],
+          "solution": {
+            "id": "fill-B",
+            "questionVersion": 1,
+            "topic": "對數運算律",
+            "insight": "先把根號改寫成分數指數，兩個以 5 為真數的對數就能合併。",
+            "steps": [
+              "\u003cspan class=\"math\" data-latex=\"\\sqrt5=5^{1/2}\">\u003cmath>\u003cmrow>\u003cmsqrt>\u003cmn>5\u003c/mn>\u003c/msqrt>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmn>5\u003c/mn>\u003cmrow>\u003cmn>1\u003c/mn>\u003cmi>/\u003c/mi>\u003cmn>2\u003c/mn>\u003c/mrow>\u003c/msup>\u003c/mrow>\u003c/math>\u003c/span>，所以 \u003cspan class=\"math\" data-latex=\"3\\log_2\\sqrt5=\\frac32\\log_2 5\">\u003cmath>\u003cmrow>\u003cmn>3\u003c/mn>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmsqrt>\u003cmn>5\u003c/mn>\u003c/msqrt>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>3\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>5\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "前兩項相減得 \u003cspan class=\"math\" data-latex=\"(\\frac32-\\frac12)\\log_2 5=\\log_2 5\">\u003cmath>\u003cmrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmfrac>\u003cmn>3\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003cmo>−\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>5\u003c/mn>\u003cmo>=\u003c/mo>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>5\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "最後用商法則合併 \u003cspan class=\"math\" data-latex=\"\\log_2 5-\\log_2 40\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>5\u003c/mn>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>40\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，得 \u003cspan class=\"math\" data-latex=\"\\log_2(\\frac18)\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>8\u003c/mn>\u003c/mfrac>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span>。因 \u003cspan class=\"math\" data-latex=\"2^{-3}=\\frac18\">\u003cmath>\u003cmrow>\u003cmsup>\u003cmn>2\u003c/mn>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\" lspace=\"0em\" rspace=\"0em\">−\u003c/mo>\u003cmn>3\u003c/mn>\u003c/mrow>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>8\u003c/mn>\u003c/mfrac>\u003c/mrow>\u003c/math>\u003c/span>，答案為 \u003cspan class=\"math\" data-latex=\"-3\">\u003cmath>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>3\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。"
+            ],
+            "answerStatus": "verified",
+            "answer": "\u003cspan class=\"math\" data-latex=\"-3\">\u003cmath>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>3\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>",
+            "answerText": "\u003cspan class=\"math\" data-latex=\"-3\">\u003cmath>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>3\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>",
+            "optionAnalysis": {},
+            "pitfalls": [
+              "同底對數相減時，真數改做除法；真數在 0 與 1 之間時，以 2 為底的對數值為負。"
+            ],
+            "notes": []
+          },
+          "practice": {
+            "type": "numeric",
+            "stem": "計算 \u003cspan class=\"math\" data-latex=\"2\\log_3\\sqrt7-\\log_3 63\">\u003cmath>\u003cmrow>\u003cmn>2\u003c/mn>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>3\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmsqrt>\u003cmn>7\u003c/mn>\u003c/msqrt>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>3\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>63\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+            "options": {},
+            "requiredSelections": null,
+            "answer": -2,
+            "grading": { "unit": "無單位", "tolerance": 0 },
+            "answerText": "\u003cspan class=\"math\" data-latex=\"-2\">\u003cmath>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>2\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>",
+            "steps": [
+              "把係數 \u003cspan class=\"math\" data-latex=\"2\">\u003cmath>\u003cmn>2\u003c/mn>\u003c/math>\u003c/span> 移入對數成為指數，得到 \u003cspan class=\"math\" data-latex=\"\\log_3 7\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>3\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>7\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "同底對數相減等於商的對數，\u003cspan class=\"math\" data-latex=\"\\log_3(7/63)=\\log_3(1/9)=-2\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>3\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>7\u003c/mn>\u003cmi>/\u003c/mi>\u003cmn>63\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>3\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>1\u003c/mn>\u003cmi>/\u003c/mi>\u003cmn>9\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>2\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。"
+            ]
+          }
+        },
+        {
+          "id": "fill-C",
+          "questionVersion": 1,
+          "type": "numeric",
+          "number": "C",
+          "source": { "file": "20261205_段考2_01.jpg", "page": 1 },
+          "stem": "求 \u003cspan class=\"math\" data-latex=\"2\\log_5\\sqrt{27}\\times(3\\log_9 5-\\frac43\\log_{\\frac12}1)\">\u003cmath>\u003cmrow>\u003cmn>2\u003c/mn>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>5\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmsqrt>\u003cmn>27\u003c/mn>\u003c/msqrt>\u003cmo>×\u003c/mo>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>3\u003c/mn>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>9\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>5\u003c/mn>\u003cmo>−\u003c/mo>\u003cmfrac>\u003cmn>4\u003c/mn>\u003cmn>3\u003c/mn>\u003c/mfrac>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmfrac>\u003cmn scriptlevel=\"2\" style=\"math-depth:2;\">1\u003c/mn>\u003cmn scriptlevel=\"2\" style=\"math-depth:2;\">2\u003c/mn>\u003c/mfrac>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>1\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span> 的值，化成最簡分數。",
+          "options": {},
+          "requiredSelections": null,
+          "diagram": null,
+          "uncertainties": [],
+          "solution": {
+            "id": "fill-C",
+            "questionVersion": 1,
+            "topic": "換底公式與倒數關係",
+            "insight": "先算 \u003cspan class=\"math\" data-latex=\"\\log_{\\frac12}1\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmfrac>\u003cmn scriptlevel=\"2\" style=\"math-depth:2;\">1\u003c/mn>\u003cmn scriptlevel=\"2\" style=\"math-depth:2;\">2\u003c/mn>\u003c/mfrac>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>1\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，再把剩下的對數整理成互為倒數的形式。",
+            "steps": [
+              "任一合法底數的零次方都等於 \u003cspan class=\"math\" data-latex=\"1\">\u003cmath>\u003cmn>1\u003c/mn>\u003c/math>\u003c/span>，所以 \u003cspan class=\"math\" data-latex=\"\\log_{\\frac12}1=0\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmfrac>\u003cmn scriptlevel=\"2\" style=\"math-depth:2;\">1\u003c/mn>\u003cmn scriptlevel=\"2\" style=\"math-depth:2;\">2\u003c/mn>\u003c/mfrac>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>1\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "由 \u003cspan class=\"math\" data-latex=\"\\sqrt{27}=3^{3/2}\">\u003cmath>\u003cmrow>\u003cmsqrt>\u003cmn>27\u003c/mn>\u003c/msqrt>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmn>3\u003c/mn>\u003cmrow>\u003cmn>3\u003c/mn>\u003cmi>/\u003c/mi>\u003cmn>2\u003c/mn>\u003c/mrow>\u003c/msup>\u003c/mrow>\u003c/math>\u003c/span>，得 \u003cspan class=\"math\" data-latex=\"2\\log_5\\sqrt{27}=3\\log_5 3\">\u003cmath>\u003cmrow>\u003cmn>2\u003c/mn>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>5\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmsqrt>\u003cmn>27\u003c/mn>\u003c/msqrt>\u003cmo>=\u003c/mo>\u003cmn>3\u003c/mn>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>5\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>3\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "由 \u003cspan class=\"math\" data-latex=\"9=3^2\">\u003cmath>\u003cmrow>\u003cmn>9\u003c/mn>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmn>3\u003c/mn>\u003cmn>2\u003c/mn>\u003c/msup>\u003c/mrow>\u003c/math>\u003c/span>，得 \u003cspan class=\"math\" data-latex=\"3\\log_9 5=\\frac32\\log_3 5\">\u003cmath>\u003cmrow>\u003cmn>3\u003c/mn>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>9\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>5\u003c/mn>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>3\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>3\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>5\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。而 \u003cspan class=\"math\" data-latex=\"(\\log_5 3)(\\log_3 5)=1\">\u003cmath>\u003cmrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>5\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>3\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>3\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>5\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，所以原式為 \u003cspan class=\"math\" data-latex=\"3\\times\\frac32=\\frac92\">\u003cmath>\u003cmrow>\u003cmn>3\u003c/mn>\u003cmo>×\u003c/mo>\u003cmfrac>\u003cmn>3\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>9\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003c/mrow>\u003c/math>\u003c/span>。"
+            ],
+            "answerStatus": "verified",
+            "answer": "\u003cspan class=\"math\" data-latex=\"\\frac92\">\u003cmath>\u003cmfrac>\u003cmn>9\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003c/math>\u003c/span>",
+            "answerText": "\u003cspan class=\"math\" data-latex=\"\\frac92\">\u003cmath>\u003cmfrac>\u003cmn>9\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003c/math>\u003c/span>",
+            "optionAnalysis": {},
+            "pitfalls": [
+              "\u003cspan class=\"math\" data-latex=\"\\frac12\">\u003cmath>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003c/math>\u003c/span> 是合法的對數底數；底數落在 0 和 1 之間時，真數為 1 的對數值仍為 0。"
+            ],
+            "notes": []
+          },
+          "practice": {
+            "type": "numeric",
+            "stem": "已知正數 \u003cspan class=\"math\" data-latex=\"t\">\u003cmath>\u003cmi>t\u003c/mi>\u003c/math>\u003c/span> 滿足 \u003cspan class=\"math\" data-latex=\"(\\log_2 3)(\\log_3 2)+\\log_{\\frac12}t=4\">\u003cmath>\u003cmrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>3\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>3\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>2\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>+\u003c/mo>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmfrac>\u003cmn scriptlevel=\"2\" style=\"math-depth:2;\">1\u003c/mn>\u003cmn scriptlevel=\"2\" style=\"math-depth:2;\">2\u003c/mn>\u003c/mfrac>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmi>t\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>4\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。求 \u003cspan class=\"math\" data-latex=\"t\">\u003cmath>\u003cmi>t\u003c/mi>\u003c/math>\u003c/span>，以小數作答。",
+            "options": {},
+            "requiredSelections": null,
+            "answer": 0.125,
+            "grading": { "unit": "無單位", "tolerance": 0 },
+            "answerText": "\u003cspan class=\"math\" data-latex=\"0.125\">\u003cmath>\u003cmn>0.125\u003c/mn>\u003c/math>\u003c/span>",
+            "steps": [
+              "互換底數與真數後，兩個對數互為倒數，所以乘積為 \u003cspan class=\"math\" data-latex=\"1\">\u003cmath>\u003cmn>1\u003c/mn>\u003c/math>\u003c/span>。",
+              "\u003cspan class=\"math\" data-latex=\"\\log_{\\frac12}t=3\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmfrac>\u003cmn scriptlevel=\"2\" style=\"math-depth:2;\">1\u003c/mn>\u003cmn scriptlevel=\"2\" style=\"math-depth:2;\">2\u003c/mn>\u003c/mfrac>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmi>t\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>3\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，改寫成指數式得 \u003cspan class=\"math\" data-latex=\"t=(\\frac12)^3=\\frac18=0.125\">\u003cmath>\u003cmrow>\u003cmi>t\u003c/mi>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmn>3\u003c/mn>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>8\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>0.125\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。"
+            ]
+          }
+        },
+        {
+          "id": "fill-D",
+          "questionVersion": 1,
+          "type": "numeric",
+          "number": "D",
+          "source": { "file": "20261205_段考2_02.jpg", "page": 2 },
+          "stem": "若 \u003cspan class=\"math\" data-latex=\"2+\\log(x-3)=2\\log x+\\log 3\">\u003cmath>\u003cmrow>\u003cmn>2\u003c/mn>\u003cmo>+\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>3\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmn>2\u003c/mn>\u003cmrow>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmi>x\u003c/mi>\u003cmo>+\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmn>3\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，求所有 \u003cspan class=\"math\" data-latex=\"x\">\u003cmath>\u003cmi>x\u003c/mi>\u003c/math>\u003c/span> 值的和，化成最簡分數。",
+          "options": {},
+          "requiredSelections": null,
+          "diagram": null,
+          "uncertainties": [],
+          "solution": {
+            "id": "fill-D",
+            "questionVersion": 1,
+            "topic": "對數方程與定義域",
+            "insight": "先找原式的定義域，再把兩側各合併成一個常用對數，檢查方程式的兩個根。",
+            "steps": [
+              "原式要求 \u003cspan class=\"math\" data-latex=\"x-3&gt;0\">\u003cmath>\u003cmrow>\u003cmi>x\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>3\u003c/mn>\u003cmo>&gt;\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 且 \u003cspan class=\"math\" data-latex=\"x&gt;0\">\u003cmath>\u003cmrow>\u003cmi>x\u003c/mi>\u003cmo>&gt;\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，所以定義域為 \u003cspan class=\"math\" data-latex=\"x&gt;3\">\u003cmath>\u003cmrow>\u003cmi>x\u003c/mi>\u003cmo>&gt;\u003c/mo>\u003cmn>3\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "用 \u003cspan class=\"math\" data-latex=\"2=\\log100\">\u003cmath>\u003cmrow>\u003cmn>2\u003c/mn>\u003cmo>=\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmn>100\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 和 \u003cspan class=\"math\" data-latex=\"2\\log x=\\log(x^2)\">\u003cmath>\u003cmrow>\u003cmn>2\u003c/mn>\u003cmrow>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmi>x\u003c/mi>\u003cmo>=\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmsup>\u003cmi>x\u003c/mi>\u003cmn class=\"tml-sml-pad\">2\u003c/mn>\u003c/msup>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span> 合併兩側，得 \u003cspan class=\"math\" data-latex=\"\\log(100(x-3))=\\log(3x^2)\">\u003cmath>\u003cmrow>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>100\u003c/mn>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>3\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>3\u003c/mn>\u003cmsup>\u003cmi>x\u003c/mi>\u003cmn class=\"tml-sml-pad\">2\u003c/mn>\u003c/msup>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "比較真數後得到 \u003cspan class=\"math\" data-latex=\"3x^2-100x+300=0\">\u003cmath>\u003cmrow>\u003cmn>3\u003c/mn>\u003cmsup>\u003cmi>x\u003c/mi>\u003cmn class=\"tml-sml-pad\">2\u003c/mn>\u003c/msup>\u003cmo>−\u003c/mo>\u003cmn>100\u003c/mn>\u003cmi>x\u003c/mi>\u003cmo>+\u003c/mo>\u003cmn>300\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，可分解為 \u003cspan class=\"math\" data-latex=\"(3x-10)(x-30)=0\">\u003cmath>\u003cmrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>3\u003c/mn>\u003cmi>x\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>10\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>30\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "\u003cspan class=\"math\" data-latex=\"x=\\frac{10}{3}\">\u003cmath>\u003cmrow>\u003cmi>x\u003c/mi>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>10\u003c/mn>\u003cmn>3\u003c/mn>\u003c/mfrac>\u003c/mrow>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"30\">\u003cmath>\u003cmn>30\u003c/mn>\u003c/math>\u003c/span> 皆大於 \u003cspan class=\"math\" data-latex=\"3\">\u003cmath>\u003cmn>3\u003c/mn>\u003c/math>\u003c/span>，兩根皆可。和為 \u003cspan class=\"math\" data-latex=\"\\frac{10}{3}+30=\\frac{100}{3}\">\u003cmath>\u003cmrow>\u003cmfrac>\u003cmn>10\u003c/mn>\u003cmn>3\u003c/mn>\u003c/mfrac>\u003cmo>+\u003c/mo>\u003cmn>30\u003c/mn>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>100\u003c/mn>\u003cmn>3\u003c/mn>\u003c/mfrac>\u003c/mrow>\u003c/math>\u003c/span>。"
+            ],
+            "answerStatus": "verified",
+            "answer": "\u003cspan class=\"math\" data-latex=\"\\frac{100}{3}\">\u003cmath>\u003cmfrac>\u003cmn>100\u003c/mn>\u003cmn>3\u003c/mn>\u003c/mfrac>\u003c/math>\u003c/span>",
+            "answerText": "\u003cspan class=\"math\" data-latex=\"\\frac{100}{3}\">\u003cmath>\u003cmfrac>\u003cmn>100\u003c/mn>\u003cmn>3\u003c/mn>\u003c/mfrac>\u003c/math>\u003c/span>",
+            "optionAnalysis": {},
+            "pitfalls": [
+              "若直接用根與係數求和，仍須先確定兩個代數根都在 \u003cspan class=\"math\" data-latex=\"x&gt;3\">\u003cmath>\u003cmrow>\u003cmi>x\u003c/mi>\u003cmo>&gt;\u003c/mo>\u003cmn>3\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 的定義域內。"
+            ],
+            "notes": []
+          },
+          "practice": {
+            "type": "numeric",
+            "stem": "解方程式 \u003cspan class=\"math\" data-latex=\"\\log(x+2)=2\\log x\">\u003cmath>\u003cmrow>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo>+\u003c/mo>\u003cmn>2\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmn>2\u003c/mn>\u003cmrow>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmi>x\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>，填入符合原式的 \u003cspan class=\"math\" data-latex=\"x\">\u003cmath>\u003cmi>x\u003c/mi>\u003c/math>\u003c/span>。",
+            "options": {},
+            "requiredSelections": null,
+            "answer": 2,
+            "grading": { "unit": "無單位", "tolerance": 0 },
+            "answerText": "\u003cspan class=\"math\" data-latex=\"2\">\u003cmath>\u003cmn>2\u003c/mn>\u003c/math>\u003c/span>",
+            "steps": [
+              "\u003cspan class=\"math\" data-latex=\"x+2&gt;0\">\u003cmath>\u003cmrow>\u003cmi>x\u003c/mi>\u003cmo>+\u003c/mo>\u003cmn>2\u003c/mn>\u003cmo>&gt;\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 且 \u003cspan class=\"math\" data-latex=\"x&gt;0\">\u003cmath>\u003cmrow>\u003cmi>x\u003c/mi>\u003cmo>&gt;\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，交集為 \u003cspan class=\"math\" data-latex=\"x&gt;0\">\u003cmath>\u003cmrow>\u003cmi>x\u003c/mi>\u003cmo>&gt;\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "比較真數得 \u003cspan class=\"math\" data-latex=\"x+2=x^2\">\u003cmath>\u003cmrow>\u003cmi>x\u003c/mi>\u003cmo>+\u003c/mo>\u003cmn>2\u003c/mn>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmi>x\u003c/mi>\u003cmn class=\"tml-sml-pad\">2\u003c/mn>\u003c/msup>\u003c/mrow>\u003c/math>\u003c/span>，分解為 \u003cspan class=\"math\" data-latex=\"(x-2)(x+1)=0\">\u003cmath>\u003cmrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>2\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo>+\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "兩個代數候選值為 \u003cspan class=\"math\" data-latex=\"2\">\u003cmath>\u003cmn>2\u003c/mn>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"-1\">\u003cmath>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。只有 \u003cspan class=\"math\" data-latex=\"2\">\u003cmath>\u003cmn>2\u003c/mn>\u003c/math>\u003c/span> 在定義域內，且代回得 \u003cspan class=\"math\" data-latex=\"\\log4=2\\log2\">\u003cmath>\u003cmrow>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmn>4\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>2\u003c/mn>\u003cmrow>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmn>2\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。"
+            ]
+          }
+        },
+        {
+          "id": "fill-E",
+          "questionVersion": 1,
+          "type": "text",
+          "number": "E",
+          "source": { "file": "20261205_段考2_02.jpg", "page": 2 },
+          "stem": "求對數不等式 \u003cspan class=\"math\" data-latex=\"\\log(5-x)&lt;\\log(x-1)+\\log(2x-1)\">\u003cmath>\u003cmrow>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>5\u003c/mn>\u003cmo>−\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>&lt;\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>+\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>2\u003c/mn>\u003cmi>x\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span> 的解，填出 \u003cspan class=\"math\" data-latex=\"\\_\\_ &lt; x &lt; \\_\\_\">\u003cmath>\u003cmrow>\u003cmi>_\u003c/mi>\u003cmi>_\u003c/mi>\u003cmo>&lt;\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo>&lt;\u003c/mo>\u003cmi>_\u003c/mi>\u003cmi>_\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span> 的上下界。",
+          "options": {},
+          "requiredSelections": null,
+          "diagram": null,
+          "uncertainties": [],
+          "solution": {
+            "id": "fill-E",
+            "questionVersion": 1,
+            "topic": "對數不等式與定義域",
+            "insight": "右側有兩個對數。合併之前，分別列出三個真數為正的條件。",
+            "steps": [
+              "\u003cspan class=\"math\" data-latex=\"5-x&gt;0\">\u003cmath>\u003cmrow>\u003cmn>5\u003c/mn>\u003cmo>−\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo>&gt;\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"x-1&gt;0\">\u003cmath>\u003cmrow>\u003cmi>x\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>&gt;\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"2x-1&gt;0\">\u003cmath>\u003cmrow>\u003cmn>2\u003c/mn>\u003cmi>x\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>&gt;\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 同時成立的範圍是 \u003cspan class=\"math\" data-latex=\"1&lt;x&lt;5\">\u003cmath>\u003cmrow>\u003cmn>1\u003c/mn>\u003cmo>&lt;\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo>&lt;\u003c/mo>\u003cmn>5\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "在定義域內，合併右側後利用常用對數遞增，得 \u003cspan class=\"math\" data-latex=\"5-x&lt;(x-1)(2x-1)\">\u003cmath>\u003cmrow>\u003cmn>5\u003c/mn>\u003cmo>−\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo>&lt;\u003c/mo>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>2\u003c/mn>\u003cmi>x\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "移項後得 \u003cspan class=\"math\" data-latex=\"2x^2-2x-4&gt;0\">\u003cmath>\u003cmrow>\u003cmn>2\u003c/mn>\u003cmsup>\u003cmi>x\u003c/mi>\u003cmn class=\"tml-sml-pad\">2\u003c/mn>\u003c/msup>\u003cmo>−\u003c/mo>\u003cmn>2\u003c/mn>\u003cmi>x\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>4\u003c/mn>\u003cmo>&gt;\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，分解為 \u003cspan class=\"math\" data-latex=\"2(x-2)(x+1)&gt;0\">\u003cmath>\u003cmrow>\u003cmn>2\u003c/mn>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>2\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo>+\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>&gt;\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，故 \u003cspan class=\"math\" data-latex=\"x&lt;-1\">\u003cmath>\u003cmrow>\u003cmi>x\u003c/mi>\u003cmo>&lt;\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 或 \u003cspan class=\"math\" data-latex=\"x&gt;2\">\u003cmath>\u003cmrow>\u003cmi>x\u003c/mi>\u003cmo>&gt;\u003c/mo>\u003cmn>2\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "與 \u003cspan class=\"math\" data-latex=\"1&lt;x&lt;5\">\u003cmath>\u003cmrow>\u003cmn>1\u003c/mn>\u003cmo>&lt;\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo>&lt;\u003c/mo>\u003cmn>5\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 取交集，得 \u003cspan class=\"math\" data-latex=\"2&lt;x&lt;5\">\u003cmath>\u003cmrow>\u003cmn>2\u003c/mn>\u003cmo>&lt;\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo>&lt;\u003c/mo>\u003cmn>5\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。\u003cspan class=\"math\" data-latex=\"x=2\">\u003cmath>\u003cmrow>\u003cmi>x\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>2\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 時兩邊相等，\u003cspan class=\"math\" data-latex=\"x=5\">\u003cmath>\u003cmrow>\u003cmi>x\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>5\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 時左側真數為 \u003cspan class=\"math\" data-latex=\"0\">\u003cmath>\u003cmn>0\u003c/mn>\u003c/math>\u003c/span>。"
+            ],
+            "answerStatus": "verified",
+            "answer": "\u003cspan class=\"math\" data-latex=\"2&lt;x&lt;5\">\u003cmath>\u003cmrow>\u003cmn>2\u003c/mn>\u003cmo>&lt;\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo>&lt;\u003c/mo>\u003cmn>5\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>",
+            "answerText": "\u003cspan class=\"math\" data-latex=\"2&lt;x&lt;5\">\u003cmath>\u003cmrow>\u003cmn>2\u003c/mn>\u003cmo>&lt;\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo>&lt;\u003c/mo>\u003cmn>5\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>",
+            "optionAnalysis": {},
+            "pitfalls": ["合併後右側真數是乘積，原式仍要求兩個因數各自為正。"],
+            "notes": []
+          },
+          "practice": {
+            "type": "multiple_choice",
+            "stem": "下列哪些 \u003cspan class=\"math\" data-latex=\"x\">\u003cmath>\u003cmi>x\u003c/mi>\u003c/math>\u003c/span> 滿足 \u003cspan class=\"math\" data-latex=\"\\log(x+1)\\ge\\log(2x-1)+\\log 2\">\u003cmath>\u003cmrow>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo>+\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>≥\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>2\u003c/mn>\u003cmi>x\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>+\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmn>2\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>？",
+            "options": {
+              "1": "\u003cspan class=\"math\" data-latex=\"\\frac12\">\u003cmath>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003c/math>\u003c/span>",
+              "2": "\u003cspan class=\"math\" data-latex=\"\\frac34\">\u003cmath>\u003cmfrac>\u003cmn>3\u003c/mn>\u003cmn>4\u003c/mn>\u003c/mfrac>\u003c/math>\u003c/span>",
+              "3": "\u003cspan class=\"math\" data-latex=\"1\">\u003cmath>\u003cmn>1\u003c/mn>\u003c/math>\u003c/span>",
+              "4": "\u003cspan class=\"math\" data-latex=\"\\frac54\">\u003cmath>\u003cmfrac>\u003cmn>5\u003c/mn>\u003cmn>4\u003c/mn>\u003c/mfrac>\u003c/math>\u003c/span>"
+            },
+            "requiredSelections": null,
+            "answer": ["2", "3"],
+            "answerText": "（2）、（3）",
+            "steps": [
+              "所有真數均為正，故 \u003cspan class=\"math\" data-latex=\"x&gt;\\frac12\">\u003cmath>\u003cmrow>\u003cmi>x\u003c/mi>\u003cmo>&gt;\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "合併右側後比較真數，得到 \u003cspan class=\"math\" data-latex=\"x+1\\ge 4x-2\">\u003cmath>\u003cmrow>\u003cmi>x\u003c/mi>\u003cmo>+\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>≥\u003c/mo>\u003cmn>4\u003c/mn>\u003cmi>x\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>2\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，即 \u003cspan class=\"math\" data-latex=\"x\\le1\">\u003cmath>\u003cmrow>\u003cmi>x\u003c/mi>\u003cmo>≤\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "解集為 \u003cspan class=\"math\" data-latex=\"\\frac12&lt;x\\le1\">\u003cmath>\u003cmrow>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003cmo>&lt;\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo>≤\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，故 \u003cspan class=\"math\" data-latex=\"\\frac34\">\u003cmath>\u003cmfrac>\u003cmn>3\u003c/mn>\u003cmn>4\u003c/mn>\u003c/mfrac>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"1\">\u003cmath>\u003cmn>1\u003c/mn>\u003c/math>\u003c/span> 成立。\u003cspan class=\"math\" data-latex=\"\\frac12\">\u003cmath>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003c/math>\u003c/span> 不在定義域，\u003cspan class=\"math\" data-latex=\"\\frac54\">\u003cmath>\u003cmfrac>\u003cmn>5\u003c/mn>\u003cmn>4\u003c/mn>\u003c/mfrac>\u003c/math>\u003c/span> 超過上界。"
+            ]
+          }
+        },
+        {
+          "id": "fill-G",
+          "questionVersion": 1,
+          "type": "numeric",
+          "number": "G",
+          "source": { "file": "20261205_段考2_02.jpg", "page": 2 },
+          "stem": "設 \u003cspan class=\"math\" data-latex=\"x=\\log_8 9\">\u003cmath>\u003cmrow>\u003cmi>x\u003c/mi>\u003cmo>=\u003c/mo>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>8\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>9\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"y=\\log_{216}27\">\u003cmath>\u003cmrow>\u003cmi>y\u003c/mi>\u003cmo>=\u003c/mo>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>216\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>27\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，求 \u003cspan class=\"math\" data-latex=\"\\frac2x-\\frac3y\">\u003cmath>\u003cmrow>\u003cmfrac>\u003cmn>2\u003c/mn>\u003cmi>x\u003c/mi>\u003c/mfrac>\u003cmo>−\u003c/mo>\u003cmfrac>\u003cmn>3\u003c/mn>\u003cmi>y\u003c/mi>\u003c/mfrac>\u003c/mrow>\u003c/math>\u003c/span> 的值。",
+          "options": {},
+          "requiredSelections": null,
+          "diagram": null,
+          "uncertainties": [],
+          "solution": {
+            "id": "fill-G",
+            "questionVersion": 1,
+            "topic": "換底公式與倒數",
+            "insight": "先將對數的倒數改寫成互換底數與真數的對數，再統一底數。",
+            "steps": [
+              "\u003cspan class=\"math\" data-latex=\"\\frac2x=2\\log_9 8\">\u003cmath>\u003cmrow>\u003cmfrac>\u003cmn>2\u003c/mn>\u003cmi>x\u003c/mi>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>2\u003c/mn>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>9\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>8\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。利用 \u003cspan class=\"math\" data-latex=\"9=3^2\">\u003cmath>\u003cmrow>\u003cmn>9\u003c/mn>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmn>3\u003c/mn>\u003cmn>2\u003c/mn>\u003c/msup>\u003c/mrow>\u003c/math>\u003c/span> 和 \u003cspan class=\"math\" data-latex=\"8=2^3\">\u003cmath>\u003cmrow>\u003cmn>8\u003c/mn>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmn>2\u003c/mn>\u003cmn>3\u003c/mn>\u003c/msup>\u003c/mrow>\u003c/math>\u003c/span> 換到底數 \u003cspan class=\"math\" data-latex=\"3\">\u003cmath>\u003cmn>3\u003c/mn>\u003c/math>\u003c/span>，得 \u003cspan class=\"math\" data-latex=\"\\frac2x=3\\log_3 2\">\u003cmath>\u003cmrow>\u003cmfrac>\u003cmn>2\u003c/mn>\u003cmi>x\u003c/mi>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>3\u003c/mn>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>3\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>2\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "因為 \u003cspan class=\"math\" data-latex=\"27=3^3\">\u003cmath>\u003cmrow>\u003cmn>27\u003c/mn>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmn>3\u003c/mn>\u003cmn>3\u003c/mn>\u003c/msup>\u003c/mrow>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"216=6^3\">\u003cmath>\u003cmrow>\u003cmn>216\u003c/mn>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmn>6\u003c/mn>\u003cmn>3\u003c/mn>\u003c/msup>\u003c/mrow>\u003c/math>\u003c/span>，所以 \u003cspan class=\"math\" data-latex=\"\\frac3y=3\\log_{27}216=3\\log_3 6\">\u003cmath>\u003cmrow>\u003cmfrac>\u003cmn>3\u003c/mn>\u003cmi>y\u003c/mi>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>3\u003c/mn>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>27\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>216\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>3\u003c/mn>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>3\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>6\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "相減得 \u003cspan class=\"math\" data-latex=\"3\\log_3(\\frac26)=3\\log_3(\\frac13)=-3\">\u003cmath>\u003cmrow>\u003cmn>3\u003c/mn>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>3\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmfrac>\u003cmn>2\u003c/mn>\u003cmn>6\u003c/mn>\u003c/mfrac>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmn>3\u003c/mn>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>3\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>3\u003c/mn>\u003c/mfrac>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>3\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。"
+            ],
+            "answerStatus": "verified",
+            "answer": "\u003cspan class=\"math\" data-latex=\"-3\">\u003cmath>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>3\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>",
+            "answerText": "\u003cspan class=\"math\" data-latex=\"-3\">\u003cmath>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>3\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>",
+            "optionAnalysis": {},
+            "pitfalls": ["取倒數時要交換底數與真數。把兩項換成同底後可用對數相減，無須近似計算。"],
+            "notes": []
+          },
+          "practice": {
+            "type": "numeric",
+            "stem": "計算 \u003cspan class=\"math\" data-latex=\"\\frac1{\\log_4 6}+\\frac1{\\log_9 6}\">\u003cmath>\u003cmrow>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmrow>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>4\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>6\u003c/mn>\u003c/mrow>\u003c/mfrac>\u003cmo>+\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmrow>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>9\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>6\u003c/mn>\u003c/mrow>\u003c/mfrac>\u003c/mrow>\u003c/math>\u003c/span>。",
+            "options": {},
+            "requiredSelections": null,
+            "answer": 2,
+            "grading": { "unit": "無單位", "tolerance": 0 },
+            "answerText": "\u003cspan class=\"math\" data-latex=\"2\">\u003cmath>\u003cmn>2\u003c/mn>\u003c/math>\u003c/span>",
+            "steps": [
+              "對數取倒數會互換底數與真數，得 \u003cspan class=\"math\" data-latex=\"\\log_6 4+\\log_6 9\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>6\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>4\u003c/mn>\u003cmo>+\u003c/mo>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>6\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>9\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "合併成 \u003cspan class=\"math\" data-latex=\"\\log_6(4\\times9)=\\log_6 36=2\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>6\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>4\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>9\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmsub>\u003cmi>log\u003c/mi>\u003cmn>6\u003c/mn>\u003c/msub>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmn>36\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>2\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。"
+            ]
+          }
+        },
+        {
+          "id": "fill-H",
+          "questionVersion": 1,
+          "type": "numeric",
+          "number": "H",
+          "source": { "file": "20261205_段考2_02.jpg", "page": 2 },
+          "stem": "星星的「視星等」\u003cspan class=\"math\" data-latex=\"y\">\u003cmath>\u003cmi>y\u003c/mi>\u003c/math>\u003c/span> 與其「亮度」\u003cspan class=\"math\" data-latex=\"x\">\u003cmath>\u003cmi>x\u003c/mi>\u003c/math>\u003c/span> 之間的關係為 \u003cspan class=\"math\" data-latex=\"y=-3\\log(\\frac xa)\">\u003cmath>\u003cmrow>\u003cmi>y\u003c/mi>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>3\u003c/mn>\u003cmrow>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmfrac>\u003cmi>x\u003c/mi>\u003cmi>a\u003c/mi>\u003c/mfrac>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span>，其中 \u003cspan class=\"math\" data-latex=\"a\">\u003cmath>\u003cmi>a\u003c/mi>\u003c/math>\u003c/span> 是織女星的亮度。已知甲星球的視星等為 \u003cspan class=\"math\" data-latex=\"4\">\u003cmath>\u003cmn>4\u003c/mn>\u003c/math>\u003c/span>，且甲星球亮度為乙星球亮度的 \u003cspan class=\"math\" data-latex=\"1000\">\u003cmath>\u003cmn>1000\u003c/mn>\u003c/math>\u003c/span> 倍，求乙星球的視星等。",
+          "options": {},
+          "requiredSelections": null,
+          "diagram": null,
+          "uncertainties": [],
+          "solution": {
+            "id": "fill-H",
+            "questionVersion": 1,
+            "topic": "對數模型的比例比較",
+            "insight": "題目給的是亮度倍率，可以用視星等相減，把兩式中的參考亮度消去。",
+            "steps": [
+              "設甲、乙亮度分別為 \u003cspan class=\"math\" data-latex=\"x_A\">\u003cmath>\u003cmsub>\u003cmi>x\u003c/mi>\u003cmi>A\u003c/mi>\u003c/msub>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"x_B\">\u003cmath>\u003cmsub>\u003cmi>x\u003c/mi>\u003cmi>B\u003c/mi>\u003c/msub>\u003c/math>\u003c/span>，則 \u003cspan class=\"math\" data-latex=\"x_A=1000x_B\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>x\u003c/mi>\u003cmi>A\u003c/mi>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmn>1000\u003c/mn>\u003cmsub>\u003cmi>x\u003c/mi>\u003cmi>B\u003c/mi>\u003c/msub>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "將兩個視星等相減，得到 \u003cspan class=\"math\" data-latex=\"y_A-y_B=-3\\log(\\frac{x_A}{x_B})\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>y\u003c/mi>\u003cmi>A\u003c/mi>\u003c/msub>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi>y\u003c/mi>\u003cmi>B\u003c/mi>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>3\u003c/mn>\u003cmrow>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmfrac>\u003cmsub>\u003cmi>x\u003c/mi>\u003cmi>A\u003c/mi>\u003c/msub>\u003cmsub>\u003cmi>x\u003c/mi>\u003cmi>B\u003c/mi>\u003c/msub>\u003c/mfrac>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span>。代入亮度倍率得 \u003cspan class=\"math\" data-latex=\"-3\\log 1000=-9\">\u003cmath>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>3\u003c/mn>\u003cmrow>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmn>1000\u003c/mn>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>9\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "甲星視星等是 \u003cspan class=\"math\" data-latex=\"4\">\u003cmath>\u003cmn>4\u003c/mn>\u003c/math>\u003c/span>，因此 \u003cspan class=\"math\" data-latex=\"4-y_B=-9\">\u003cmath>\u003cmrow>\u003cmn>4\u003c/mn>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi>y\u003c/mi>\u003cmi>B\u003c/mi>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>9\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，解得 \u003cspan class=\"math\" data-latex=\"y_B=13\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>y\u003c/mi>\u003cmi>B\u003c/mi>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmn>13\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。"
+            ],
+            "answerStatus": "verified",
+            "answer": "\u003cspan class=\"math\" data-latex=\"13\">\u003cmath>\u003cmn>13\u003c/mn>\u003c/math>\u003c/span>",
+            "answerText": "\u003cspan class=\"math\" data-latex=\"13\">\u003cmath>\u003cmn>13\u003c/mn>\u003c/math>\u003c/span>",
+            "optionAnalysis": {},
+            "pitfalls": ["前面的負號會使亮度越大的星在本題模型中有越小的視星等。"],
+            "notes": []
+          },
+          "practice": {
+            "type": "numeric",
+            "stem": "沿用 \u003cspan class=\"math\" data-latex=\"y=-3\\log(\\frac xa)\">\u003cmath>\u003cmrow>\u003cmi>y\u003c/mi>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>3\u003c/mn>\u003cmrow>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmfrac>\u003cmi>x\u003c/mi>\u003cmi>a\u003c/mi>\u003c/mfrac>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span>。若某星星變亮而視星等降低 \u003cspan class=\"math\" data-latex=\"6\">\u003cmath>\u003cmn>6\u003c/mn>\u003c/math>\u003c/span>，新亮度為原亮度的幾倍？",
+            "options": {},
+            "requiredSelections": null,
+            "answer": 100,
+            "grading": { "unit": "倍", "tolerance": 0 },
+            "answerText": "\u003cspan class=\"math\" data-latex=\"100\">\u003cmath>\u003cmn>100\u003c/mn>\u003c/math>\u003c/span> 倍",
+            "steps": [
+              "設亮度倍率為 \u003cspan class=\"math\" data-latex=\"R\">\u003cmath>\u003cmi>R\u003c/mi>\u003c/math>\u003c/span>。新視星等減原視星等時，參考亮度 \u003cspan class=\"math\" data-latex=\"a\">\u003cmath>\u003cmi>a\u003c/mi>\u003c/math>\u003c/span> 消去，得 \u003cspan class=\"math\" data-latex=\"-6=-3\\log R\">\u003cmath>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>6\u003c/mn>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>3\u003c/mn>\u003cmrow>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmi>R\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "所以 \u003cspan class=\"math\" data-latex=\"\\log R=2\">\u003cmath>\u003cmrow>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmi>R\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>2\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，得到 \u003cspan class=\"math\" data-latex=\"R=10^2=100\">\u003cmath>\u003cmrow>\u003cmi>R\u003c/mi>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmn>10\u003c/mn>\u003cmn>2\u003c/mn>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmn>100\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。"
+            ]
+          }
+        },
+        {
+          "id": "fill-K",
+          "questionVersion": 1,
+          "type": "numeric",
+          "number": "K",
+          "source": { "file": "20261205_段考2_03.jpg", "page": 3 },
+          "options": {},
+          "requiredSelections": null,
+          "diagram": null,
+          "uncertainties": [],
+          "stem": "已知麻醉藥劑在人體中，每 \u003cspan class=\"math\" data-latex=\"1\">\u003cmath>\u003cmn>1\u003c/mn>\u003c/math>\u003c/span> 小時會代謝體內剩餘藥劑的 \u003cspan class=\"math\" data-latex=\"20\\%\">\u003cmath>\u003cmrow>\u003cmn>20\u003c/mn>\u003cmi>%\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>（即殘留 \u003cspan class=\"math\" data-latex=\"80\\%\">\u003cmath>\u003cmrow>\u003cmn>80\u003c/mn>\u003cmi>%\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>），且當體內藥劑少於原先注射藥劑的 \u003cspan class=\"math\" data-latex=\"1\\%\">\u003cmath>\u003cmrow>\u003cmn>1\u003c/mn>\u003cmi>%\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span> 時，人體就不會有麻醉藥劑的危險。病患在接受注射後至少應觀察幾小時，才能保證沒有麻醉藥劑的危險？請回答整數。已知 \u003cspan class=\"math\" data-latex=\"\\log 2\\approx0.301\">\u003cmath>\u003cmrow>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmn>2\u003c/mn>\u003cmo>≈\u003c/mo>\u003cmn>0.301\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+          "solution": {
+            "id": "fill-K",
+            "questionVersion": 1,
+            "topic": "指數衰減與嚴格不等式",
+            "insight": "每小時所乘的剩餘比例固定。寫成指數不等式，再找第一個符合的整數時數。",
+            "steps": [
+              "設經過 \u003cspan class=\"math\" data-latex=\"t\">\u003cmath>\u003cmi>t\u003c/mi>\u003c/math>\u003c/span> 小時，剩餘比例為 \u003cspan class=\"math\" data-latex=\"(0.8)^t\">\u003cmath>\u003cmsup>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>0.8\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmi>t\u003c/mi>\u003c/msup>\u003c/math>\u003c/span>。題目要求 \u003cspan class=\"math\" data-latex=\"(0.8)^t&lt;0.01\">\u003cmath>\u003cmrow>\u003cmsup>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>0.8\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmi>t\u003c/mi>\u003c/msup>\u003cmo>&lt;\u003c/mo>\u003cmn>0.01\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "取常用對數得 \u003cspan class=\"math\" data-latex=\"t\\log0.8&lt;-2\">\u003cmath>\u003cmrow>\u003cmi>t\u003c/mi>\u003cmrow>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmn>0.8\u003c/mn>\u003cmo>&lt;\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>2\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。由 \u003cspan class=\"math\" data-latex=\"\\log0.8=3\\log2-1\\approx-0.097\">\u003cmath>\u003cmrow>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmn>0.8\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>3\u003c/mn>\u003cmrow>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmn>2\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>≈\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>0.097\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，除以負數得 \u003cspan class=\"math\" data-latex=\"t&gt;\\frac{-2}{\\log0.8}\\approx20.62\">\u003cmath>\u003cmrow>\u003cmi>t\u003c/mi>\u003cmo>&gt;\u003c/mo>\u003cmfrac>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\" lspace=\"0em\" rspace=\"0em\">−\u003c/mo>\u003cmn>2\u003c/mn>\u003c/mrow>\u003cmrow>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmn>0.8\u003c/mn>\u003c/mrow>\u003c/mfrac>\u003cmo>≈\u003c/mo>\u003cmn>20.62\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "最小整數為 \u003cspan class=\"math\" data-latex=\"21\">\u003cmath>\u003cmn>21\u003c/mn>\u003c/math>\u003c/span>。驗算可得 \u003cspan class=\"math\" data-latex=\"(0.8)^{20}\\approx0.01153\">\u003cmath>\u003cmrow>\u003cmsup>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>0.8\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmn>20\u003c/mn>\u003c/msup>\u003cmo>≈\u003c/mo>\u003cmn>0.01153\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"(0.8)^{21}\\approx0.00922\">\u003cmath>\u003cmrow>\u003cmsup>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>0.8\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmn>21\u003c/mn>\u003c/msup>\u003cmo>≈\u003c/mo>\u003cmn>0.00922\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，正好跨過 \u003cspan class=\"math\" data-latex=\"0.01\">\u003cmath>\u003cmn>0.01\u003c/mn>\u003c/math>\u003c/span>。"
+            ],
+            "answerStatus": "verified",
+            "answer": "\u003cspan class=\"math\" data-latex=\"21\">\u003cmath>\u003cmn>21\u003c/mn>\u003c/math>\u003c/span> 小時",
+            "answerText": "\u003cspan class=\"math\" data-latex=\"21\">\u003cmath>\u003cmn>21\u003c/mn>\u003c/math>\u003c/span> 小時",
+            "optionAnalysis": {},
+            "pitfalls": ["乘上的是每小時的殘留比例。除以負的對數值時，不等號方向要反轉。"],
+            "notes": []
+          },
+          "practice": {
+            "type": "numeric",
+            "stem": "某衰減模型中，每小時剩下一半。若要求剩餘比例嚴格小於原量的 \u003cspan class=\"math\" data-latex=\"\\frac1{16}\">\u003cmath>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>16\u003c/mn>\u003c/mfrac>\u003c/math>\u003c/span>，最少須經過幾個完整小時？",
+            "options": {},
+            "requiredSelections": null,
+            "answer": 5,
+            "grading": { "unit": "小時", "tolerance": 0 },
+            "answerText": "\u003cspan class=\"math\" data-latex=\"5\">\u003cmath>\u003cmn>5\u003c/mn>\u003c/math>\u003c/span> 小時",
+            "steps": [
+              "經過 \u003cspan class=\"math\" data-latex=\"t\">\u003cmath>\u003cmi>t\u003c/mi>\u003c/math>\u003c/span> 小時剩餘比例是 \u003cspan class=\"math\" data-latex=\"(\\frac12)^t\">\u003cmath>\u003cmsup>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmi>t\u003c/mi>\u003c/msup>\u003c/math>\u003c/span>。",
+              "\u003cspan class=\"math\" data-latex=\"t=4\">\u003cmath>\u003cmrow>\u003cmi>t\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>4\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 時恰為 \u003cspan class=\"math\" data-latex=\"\\frac1{16}\">\u003cmath>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>16\u003c/mn>\u003c/mfrac>\u003c/math>\u003c/span>，仍未達到「小於」。再經過一小時成為 \u003cspan class=\"math\" data-latex=\"\\frac1{32}\">\u003cmath>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>32\u003c/mn>\u003c/mfrac>\u003c/math>\u003c/span>，所以最少為 \u003cspan class=\"math\" data-latex=\"5\">\u003cmath>\u003cmn>5\u003c/mn>\u003c/math>\u003c/span>。"
+            ]
+          }
+        },
+        {
+          "id": "fill-L",
+          "questionVersion": 1,
+          "type": "numeric",
+          "number": "L",
+          "source": { "file": "20261205_段考2_03.jpg", "page": 3 },
+          "options": {},
+          "requiredSelections": null,
+          "diagram": null,
+          "uncertainties": [],
+          "stem": "某款 App 的新增用戶中，在 \u003cspan class=\"math\" data-latex=\"x\">\u003cmath>\u003cmi>x\u003c/mi>\u003c/math>\u003c/span> 天（\u003cspan class=\"math\" data-latex=\"x\\ge 1\">\u003cmath>\u003cmrow>\u003cmi>x\u003c/mi>\u003cmo>≥\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>）後仍啟動該 App 的人數比例為 \u003cspan class=\"math\" data-latex=\"r(x)\\%\">\u003cmath>\u003cmrow>\u003cmi>r\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmi>%\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>，叫做 \u003cspan class=\"math\" data-latex=\"x\">\u003cmath>\u003cmi>x\u003c/mi>\u003c/math>\u003c/span> 天後的留存率。\u003cspan class=\"math\" data-latex=\"r(x)\">\u003cmath>\u003cmrow>\u003cmi>r\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span> 經常被用來檢驗用戶的活躍程度。已知 \u003cspan class=\"math\" data-latex=\"r(x)=\\alpha\\times 2^{\\beta(1-x)}\">\u003cmath>\u003cmrow>\u003cmi>r\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmi>α\u003c/mi>\u003cmo>×\u003c/mo>\u003cmsup>\u003cmn>2\u003c/mn>\u003cmrow>\u003cmi>β\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>−\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/msup>\u003c/mrow>\u003c/math>\u003c/span>，且 \u003cspan class=\"math\" data-latex=\"1\">\u003cmath>\u003cmn>1\u003c/mn>\u003c/math>\u003c/span> 天後留存率為 \u003cspan class=\"math\" data-latex=\"80\\%\">\u003cmath>\u003cmrow>\u003cmn>80\u003c/mn>\u003cmi>%\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"7\">\u003cmath>\u003cmn>7\u003c/mn>\u003c/math>\u003c/span> 天後為 \u003cspan class=\"math\" data-latex=\"40\\%\">\u003cmath>\u003cmrow>\u003cmn>40\u003c/mn>\u003cmi>%\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>（即 \u003cspan class=\"math\" data-latex=\"r(1)=80\">\u003cmath>\u003cmrow>\u003cmi>r\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmn>80\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"r(7)=40\">\u003cmath>\u003cmrow>\u003cmi>r\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>7\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmn>40\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>）。若 \u003cspan class=\"math\" data-latex=\"10\">\u003cmath>\u003cmn>10\u003c/mn>\u003c/math>\u003c/span> 天後的留存率為 \u003cspan class=\"math\" data-latex=\"\\sqrt K\\%\">\u003cmath>\u003cmrow>\u003cmsqrt>\u003cmi>K\u003c/mi>\u003c/msqrt>\u003cmi>%\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>，求 \u003cspan class=\"math\" data-latex=\"K\">\u003cmath>\u003cmi>K\u003c/mi>\u003c/math>\u003c/span>。",
+          "solution": {
+            "id": "fill-L",
+            "questionVersion": 1,
+            "topic": "指數模型參數",
+            "insight": "把第 1 天代入，指數變成零，可直接找出初始參數。再利用第 7 天是第 1 天的一半求出變化速率。",
+            "steps": [
+              "\u003cspan class=\"math\" data-latex=\"r(1)=\\alpha=80\">\u003cmath>\u003cmrow>\u003cmi>r\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmi>α\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>80\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。由 \u003cspan class=\"math\" data-latex=\"r(7)=40\">\u003cmath>\u003cmrow>\u003cmi>r\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>7\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmn>40\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 得 \u003cspan class=\"math\" data-latex=\"2^{-6\\beta}=\\frac12=2^{-1}\">\u003cmath>\u003cmrow>\u003cmsup>\u003cmn>2\u003c/mn>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\" lspace=\"0em\" rspace=\"0em\">−\u003c/mo>\u003cmn>6\u003c/mn>\u003cmi>β\u003c/mi>\u003c/mrow>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmn>2\u003c/mn>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\" lspace=\"0em\" rspace=\"0em\">−\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003c/msup>\u003c/mrow>\u003c/math>\u003c/span>，所以 \u003cspan class=\"math\" data-latex=\"\\beta=\\frac16\">\u003cmath>\u003cmrow>\u003cmi>β\u003c/mi>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>6\u003c/mn>\u003c/mfrac>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "\u003cspan class=\"math\" data-latex=\"r(10)=80\\cdot 2^{-9/6}=\\frac{80}{2\\sqrt2}=20\\sqrt2\">\u003cmath>\u003cmrow>\u003cmi>r\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>10\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmn>80\u003c/mn>\u003cmo>⋅\u003c/mo>\u003cmsup>\u003cmn>2\u003c/mn>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\" lspace=\"0em\" rspace=\"0em\">−\u003c/mo>\u003cmn>9\u003c/mn>\u003cmi>/\u003c/mi>\u003cmn>6\u003c/mn>\u003c/mrow>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>80\u003c/mn>\u003cmrow>\u003cmn>2\u003c/mn>\u003cmsqrt>\u003cmn>2\u003c/mn>\u003c/msqrt>\u003c/mrow>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>20\u003c/mn>\u003cmsqrt>\u003cmn>2\u003c/mn>\u003c/msqrt>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "留存率為 \u003cspan class=\"math\" data-latex=\"20\\sqrt2\\%=\\sqrt K\\%\">\u003cmath>\u003cmrow>\u003cmn>20\u003c/mn>\u003cmsqrt>\u003cmn>2\u003c/mn>\u003c/msqrt>\u003cmi>%\u003c/mi>\u003cmo>=\u003c/mo>\u003cmsqrt>\u003cmi>K\u003c/mi>\u003c/msqrt>\u003cmi>%\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>，所以 \u003cspan class=\"math\" data-latex=\"K=(20\\sqrt2)^2=800\">\u003cmath>\u003cmrow>\u003cmi>K\u003c/mi>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>20\u003c/mn>\u003cmsqrt>\u003cmn>2\u003c/mn>\u003c/msqrt>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmn>2\u003c/mn>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmn>800\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。"
+            ],
+            "answerStatus": "verified",
+            "answer": "\u003cspan class=\"math\" data-latex=\"800\">\u003cmath>\u003cmn>800\u003c/mn>\u003c/math>\u003c/span>",
+            "answerText": "\u003cspan class=\"math\" data-latex=\"800\">\u003cmath>\u003cmn>800\u003c/mn>\u003c/math>\u003c/span>",
+            "optionAnalysis": {},
+            "pitfalls": [
+              "\u003cspan class=\"math\" data-latex=\"r(x)\">\u003cmath>\u003cmrow>\u003cmi>r\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span> 是寫在百分號前的數值，代入時使用 \u003cspan class=\"math\" data-latex=\"80\">\u003cmath>\u003cmn>80\u003c/mn>\u003c/math>\u003c/span> 和 \u003cspan class=\"math\" data-latex=\"40\">\u003cmath>\u003cmn>40\u003c/mn>\u003c/math>\u003c/span>。原題最後要求 \u003cspan class=\"math\" data-latex=\"K\">\u003cmath>\u003cmi>K\u003c/mi>\u003c/math>\u003c/span>。"
+            ],
+            "notes": []
+          },
+          "practice": {
+            "type": "numeric",
+            "stem": "留存率模型為 \u003cspan class=\"math\" data-latex=\"r(x)=\\alpha\\times 2^{\\beta(1-x)}\">\u003cmath>\u003cmrow>\u003cmi>r\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmi>α\u003c/mi>\u003cmo>×\u003c/mo>\u003cmsup>\u003cmn>2\u003c/mn>\u003cmrow>\u003cmi>β\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>−\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/msup>\u003c/mrow>\u003c/math>\u003c/span>。已知第 \u003cspan class=\"math\" data-latex=\"1\">\u003cmath>\u003cmn>1\u003c/mn>\u003c/math>\u003c/span> 天為 \u003cspan class=\"math\" data-latex=\"96\\%\">\u003cmath>\u003cmrow>\u003cmn>96\u003c/mn>\u003cmi>%\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>、第 \u003cspan class=\"math\" data-latex=\"5\">\u003cmath>\u003cmn>5\u003c/mn>\u003c/math>\u003c/span> 天為 \u003cspan class=\"math\" data-latex=\"24\\%\">\u003cmath>\u003cmrow>\u003cmn>24\u003c/mn>\u003cmi>%\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>。第幾天的留存率為 \u003cspan class=\"math\" data-latex=\"12\\%\">\u003cmath>\u003cmrow>\u003cmn>12\u003c/mn>\u003cmi>%\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>？",
+            "options": {},
+            "requiredSelections": null,
+            "answer": 7,
+            "grading": { "unit": "天", "tolerance": 0 },
+            "answerText": "\u003cspan class=\"math\" data-latex=\"7\">\u003cmath>\u003cmn>7\u003c/mn>\u003c/math>\u003c/span> 天",
+            "steps": [
+              "\u003cspan class=\"math\" data-latex=\"r(1)=96\">\u003cmath>\u003cmrow>\u003cmi>r\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmn>96\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，且 \u003cspan class=\"math\" data-latex=\"r(5)/r(1)=\\frac14=2^{-4\\beta}\">\u003cmath>\u003cmrow>\u003cmi>r\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>5\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmi>/\u003c/mi>\u003cmi>r\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>4\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmn>2\u003c/mn>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\" lspace=\"0em\" rspace=\"0em\">−\u003c/mo>\u003cmn>4\u003c/mn>\u003cmi>β\u003c/mi>\u003c/mrow>\u003c/msup>\u003c/mrow>\u003c/math>\u003c/span>，得 \u003cspan class=\"math\" data-latex=\"\\beta=\\frac12\">\u003cmath>\u003cmrow>\u003cmi>β\u003c/mi>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "\u003cspan class=\"math\" data-latex=\"12/96=\\frac18=2^{-3}\">\u003cmath>\u003cmrow>\u003cmn>12\u003c/mn>\u003cmi>/\u003c/mi>\u003cmn>96\u003c/mn>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>8\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmn>2\u003c/mn>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\" lspace=\"0em\" rspace=\"0em\">−\u003c/mo>\u003cmn>3\u003c/mn>\u003c/mrow>\u003c/msup>\u003c/mrow>\u003c/math>\u003c/span>，故 \u003cspan class=\"math\" data-latex=\"\\frac12(1-x)=-3\">\u003cmath>\u003cmrow>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>−\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>3\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，解得 \u003cspan class=\"math\" data-latex=\"x=7\">\u003cmath>\u003cmrow>\u003cmi>x\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>7\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。"
+            ]
+          }
+        },
+        {
+          "id": "fill-M",
+          "questionVersion": 1,
+          "type": "numeric",
+          "number": "M",
+          "source": { "file": "20261205_段考2_03.jpg", "page": 3 },
+          "options": {},
+          "requiredSelections": null,
+          "diagram": null,
+          "uncertainties": [],
+          "stem": "\u003cspan class=\"math\" data-latex=\"A(a,r)\">\u003cmath>\u003cmrow>\u003cmi>A\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>a\u003c/mi>\u003cmo separator=\"true\">,\u003c/mo>\u003cmi>r\u003c/mi>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"B(b,s)\">\u003cmath>\u003cmrow>\u003cmi>B\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>b\u003c/mi>\u003cmo separator=\"true\">,\u003c/mo>\u003cmi>s\u003c/mi>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span> 為對數函數 \u003cspan class=\"math\" data-latex=\"y=\\log x\">\u003cmath>\u003cmrow>\u003cmi>y\u003c/mi>\u003cmo>=\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmi>x\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span> 上的兩點，其中 \u003cspan class=\"math\" data-latex=\"a&lt;b\">\u003cmath>\u003cmrow>\u003cmi>a\u003c/mi>\u003cmo>&lt;\u003c/mo>\u003cmi>b\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>。已知直線 \u003cspan class=\"math\" data-latex=\"AB\">\u003cmath>\u003cmrow>\u003cmi>A\u003c/mi>\u003cmi>B\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span> 的斜率等於 \u003cspan class=\"math\" data-latex=\"2\">\u003cmath>\u003cmn>2\u003c/mn>\u003c/math>\u003c/span>，且線段 \u003cspan class=\"math\" data-latex=\"\\overline{AB}\">\u003cmath>\u003cmover accent=\"true\">\u003cmrow>\u003cmi>A\u003c/mi>\u003cmi>B\u003c/mi>\u003c/mrow>\u003cmo stretchy=\"true\">‾\u003c/mo>\u003c/mover>\u003c/math>\u003c/span> 的長度為 \u003cspan class=\"math\" data-latex=\"\\sqrt5\">\u003cmath>\u003cmsqrt>\u003cmn>5\u003c/mn>\u003c/msqrt>\u003c/math>\u003c/span>，求 \u003cspan class=\"math\" data-latex=\"a\">\u003cmath>\u003cmi>a\u003c/mi>\u003c/math>\u003c/span>，化成最簡分數。",
+          "solution": {
+            "id": "fill-M",
+            "questionVersion": 1,
+            "topic": "對數曲線上的弦長",
+            "insight": "把斜率與長度轉成水平、垂直增量，再利用對數差求兩個橫坐標的倍率。",
+            "steps": [
+              "令 \u003cspan class=\"math\" data-latex=\"\\Delta x=b-a&gt;0\">\u003cmath>\u003cmrow>\u003cmrow>\u003cmi mathvariant=\"normal\">Δ\u003c/mi>\u003cmspace>\u003c/mspace>\u003c/mrow>\u003cmi>x\u003c/mi>\u003cmo>=\u003c/mo>\u003cmi>b\u003c/mi>\u003cmo>−\u003c/mo>\u003cmi>a\u003c/mi>\u003cmo>&gt;\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，由斜率 \u003cspan class=\"math\" data-latex=\"2\">\u003cmath>\u003cmn>2\u003c/mn>\u003c/math>\u003c/span> 得 \u003cspan class=\"math\" data-latex=\"\\Delta y=s-r=2\\Delta x\">\u003cmath>\u003cmrow>\u003cmrow>\u003cmi mathvariant=\"normal\">Δ\u003c/mi>\u003cmspace>\u003c/mspace>\u003c/mrow>\u003cmi>y\u003c/mi>\u003cmo>=\u003c/mo>\u003cmi>s\u003c/mi>\u003cmo>−\u003c/mo>\u003cmi>r\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>2\u003c/mn>\u003cmrow>\u003cmi mathvariant=\"normal\">Δ\u003c/mi>\u003cmspace>\u003c/mspace>\u003c/mrow>\u003cmi>x\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "由線段長 \u003cspan class=\"math\" data-latex=\"\\sqrt5\">\u003cmath>\u003cmsqrt>\u003cmn>5\u003c/mn>\u003c/msqrt>\u003c/math>\u003c/span> 得 \u003cspan class=\"math\" data-latex=\"(\\Delta x)^2+(2\\Delta x)^2=5\">\u003cmath>\u003cmrow>\u003cmsup>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmrow>\u003cmi mathvariant=\"normal\">Δ\u003c/mi>\u003cmspace>\u003c/mspace>\u003c/mrow>\u003cmi>x\u003c/mi>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmn>2\u003c/mn>\u003c/msup>\u003cmo>+\u003c/mo>\u003cmsup>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmn>2\u003c/mn>\u003cmrow>\u003cmi mathvariant=\"normal\">Δ\u003c/mi>\u003cmspace>\u003c/mspace>\u003c/mrow>\u003cmi>x\u003c/mi>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmn>2\u003c/mn>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmn>5\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，故 \u003cspan class=\"math\" data-latex=\"\\Delta x=1\">\u003cmath>\u003cmrow>\u003cmrow>\u003cmi mathvariant=\"normal\">Δ\u003c/mi>\u003cmspace>\u003c/mspace>\u003c/mrow>\u003cmi>x\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"\\Delta y=2\">\u003cmath>\u003cmrow>\u003cmrow>\u003cmi mathvariant=\"normal\">Δ\u003c/mi>\u003cmspace>\u003c/mspace>\u003c/mrow>\u003cmi>y\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>2\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "\u003cspan class=\"math\" data-latex=\"\\log b-\\log a=\\log(\\frac ba)=2\">\u003cmath>\u003cmrow>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmi>b\u003c/mi>\u003cmo>−\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmi>a\u003c/mi>\u003cmo>=\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmfrac>\u003cmi>b\u003c/mi>\u003cmi>a\u003c/mi>\u003c/mfrac>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmn>2\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，故 \u003cspan class=\"math\" data-latex=\"b=100a\">\u003cmath>\u003cmrow>\u003cmi>b\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>100\u003c/mn>\u003cmi>a\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>。代入 \u003cspan class=\"math\" data-latex=\"b-a=1\">\u003cmath>\u003cmrow>\u003cmi>b\u003c/mi>\u003cmo>−\u003c/mo>\u003cmi>a\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 得 \u003cspan class=\"math\" data-latex=\"99a=1\">\u003cmath>\u003cmrow>\u003cmn>99\u003c/mn>\u003cmi>a\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。"
+            ],
+            "answerStatus": "verified",
+            "answer": "\u003cspan class=\"math\" data-latex=\"\\frac1{99}\">\u003cmath>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>99\u003c/mn>\u003c/mfrac>\u003c/math>\u003c/span>",
+            "answerText": "\u003cspan class=\"math\" data-latex=\"\\frac1{99}\">\u003cmath>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>99\u003c/mn>\u003c/mfrac>\u003c/math>\u003c/span>",
+            "optionAnalysis": {},
+            "pitfalls": ["線段長度同時含有水平和垂直增量，應用畢氏定理求出水平增量。"],
+            "notes": []
+          },
+          "practice": {
+            "type": "numeric",
+            "stem": "\u003cspan class=\"math\" data-latex=\"A(a,r)\">\u003cmath>\u003cmrow>\u003cmi>A\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>a\u003c/mi>\u003cmo separator=\"true\">,\u003c/mo>\u003cmi>r\u003c/mi>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"B(b,s)\">\u003cmath>\u003cmrow>\u003cmi>B\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>b\u003c/mi>\u003cmo separator=\"true\">,\u003c/mo>\u003cmi>s\u003c/mi>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span> 在 \u003cspan class=\"math\" data-latex=\"y=\\log x\">\u003cmath>\u003cmrow>\u003cmi>y\u003c/mi>\u003cmo>=\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmi>x\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span> 上，且 \u003cspan class=\"math\" data-latex=\"a&lt;b\">\u003cmath>\u003cmrow>\u003cmi>a\u003c/mi>\u003cmo>&lt;\u003c/mo>\u003cmi>b\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>。若 \u003cspan class=\"math\" data-latex=\"AB\">\u003cmath>\u003cmrow>\u003cmi>A\u003c/mi>\u003cmi>B\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span> 斜率為 \u003cspan class=\"math\" data-latex=\"1\">\u003cmath>\u003cmn>1\u003c/mn>\u003c/math>\u003c/span>、長度為 \u003cspan class=\"math\" data-latex=\"3\\sqrt2\">\u003cmath>\u003cmrow>\u003cmn>3\u003c/mn>\u003cmsqrt>\u003cmn>2\u003c/mn>\u003c/msqrt>\u003c/mrow>\u003c/math>\u003c/span>，則 \u003cspan class=\"math\" data-latex=\"b\">\u003cmath>\u003cmi>b\u003c/mi>\u003c/math>\u003c/span> 是 \u003cspan class=\"math\" data-latex=\"a\">\u003cmath>\u003cmi>a\u003c/mi>\u003c/math>\u003c/span> 的幾倍？",
+            "options": {},
+            "requiredSelections": null,
+            "answer": 1000,
+            "grading": { "unit": "倍", "tolerance": 0 },
+            "answerText": "\u003cspan class=\"math\" data-latex=\"1000\">\u003cmath>\u003cmn>1000\u003c/mn>\u003c/math>\u003c/span> 倍",
+            "steps": [
+              "水平增量與垂直增量相等，且皆為正。由長度 \u003cspan class=\"math\" data-latex=\"3\\sqrt2\">\u003cmath>\u003cmrow>\u003cmn>3\u003c/mn>\u003cmsqrt>\u003cmn>2\u003c/mn>\u003c/msqrt>\u003c/mrow>\u003c/math>\u003c/span> 得兩個增量皆為 \u003cspan class=\"math\" data-latex=\"3\">\u003cmath>\u003cmn>3\u003c/mn>\u003c/math>\u003c/span>。",
+              "因此 \u003cspan class=\"math\" data-latex=\"\\log b-\\log a=3\">\u003cmath>\u003cmrow>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmi>b\u003c/mi>\u003cmo>−\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmi>a\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>3\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，所以 \u003cspan class=\"math\" data-latex=\"b/a=10^3=1000\">\u003cmath>\u003cmrow>\u003cmi>b\u003c/mi>\u003cmi>/\u003c/mi>\u003cmi>a\u003c/mi>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmn>10\u003c/mn>\u003cmn>3\u003c/mn>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmn>1000\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。"
+            ]
+          }
+        },
+        {
+          "id": "fill-N",
+          "questionVersion": 1,
+          "type": "numeric",
+          "number": "N",
+          "source": { "file": "20261205_段考2_03.jpg", "page": 3 },
+          "options": {},
+          "requiredSelections": null,
+          "diagram": null,
+          "uncertainties": [],
+          "stem": "已知 \u003cspan class=\"math\" data-latex=\"a&lt;c\">\u003cmath>\u003cmrow>\u003cmi>a\u003c/mi>\u003cmo>&lt;\u003c/mo>\u003cmi>c\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>，設 \u003cspan class=\"math\" data-latex=\"P(a,b)\">\u003cmath>\u003cmrow>\u003cmi>P\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>a\u003c/mi>\u003cmo separator=\"true\">,\u003c/mo>\u003cmi>b\u003c/mi>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"Q(c,d)\">\u003cmath>\u003cmrow>\u003cmi>Q\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>c\u003c/mi>\u003cmo separator=\"true\">,\u003c/mo>\u003cmi>d\u003c/mi>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span> 是 \u003cspan class=\"math\" data-latex=\"y=-\\log x\">\u003cmath>\u003cmrow>\u003cmi>y\u003c/mi>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmi>x\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span> 圖形上的兩點。若 \u003cspan class=\"math\" data-latex=\"a+c=8\">\u003cmath>\u003cmrow>\u003cmi>a\u003c/mi>\u003cmo>+\u003c/mo>\u003cmi>c\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>8\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 且 \u003cspan class=\"math\" data-latex=\"b+d=0\">\u003cmath>\u003cmrow>\u003cmi>b\u003c/mi>\u003cmo>+\u003c/mo>\u003cmi>d\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，求 \u003cspan class=\"math\" data-latex=\"a\">\u003cmath>\u003cmi>a\u003c/mi>\u003c/math>\u003c/span>，以整數減根式表示。",
+          "solution": {
+            "id": "fill-N",
+            "questionVersion": 1,
+            "topic": "對數圖形的對稱與根",
+            "insight": "把縱坐標和轉成橫坐標乘積，然後用已知的和與積找出較小的根。",
+            "steps": [
+              "由 \u003cspan class=\"math\" data-latex=\"b+d=0\">\u003cmath>\u003cmrow>\u003cmi>b\u003c/mi>\u003cmo>+\u003c/mo>\u003cmi>d\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 得 \u003cspan class=\"math\" data-latex=\"-\\log a-\\log c=0\">\u003cmath>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmi>a\u003c/mi>\u003cmo>−\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmi>c\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，合併為 \u003cspan class=\"math\" data-latex=\"-\\log(ac)=0\">\u003cmath>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>a\u003c/mi>\u003cmi>c\u003c/mi>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，故 \u003cspan class=\"math\" data-latex=\"ac=1\">\u003cmath>\u003cmrow>\u003cmi>a\u003c/mi>\u003cmi>c\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。圖形的定義域要求 \u003cspan class=\"math\" data-latex=\"a,c&gt;0\">\u003cmath>\u003cmrow>\u003cmi>a\u003c/mi>\u003cmo separator=\"true\">,\u003c/mo>\u003cmi>c\u003c/mi>\u003cmo>&gt;\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "加上 \u003cspan class=\"math\" data-latex=\"a+c=8\">\u003cmath>\u003cmrow>\u003cmi>a\u003c/mi>\u003cmo>+\u003c/mo>\u003cmi>c\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>8\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，可知 \u003cspan class=\"math\" data-latex=\"a,c\">\u003cmath>\u003cmrow>\u003cmi>a\u003c/mi>\u003cmo separator=\"true\">,\u003c/mo>\u003cmi>c\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span> 是 \u003cspan class=\"math\" data-latex=\"t^2-8t+1=0\">\u003cmath>\u003cmrow>\u003cmsup>\u003cmi>t\u003c/mi>\u003cmn class=\"tml-med-pad\">2\u003c/mn>\u003c/msup>\u003cmo>−\u003c/mo>\u003cmn>8\u003c/mn>\u003cmi>t\u003c/mi>\u003cmo>+\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 的兩根。配方得 \u003cspan class=\"math\" data-latex=\"(t-4)^2=15\">\u003cmath>\u003cmrow>\u003cmsup>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>t\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>4\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmn>2\u003c/mn>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmn>15\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "兩根為 \u003cspan class=\"math\" data-latex=\"4\\pm\\sqrt{15}\">\u003cmath>\u003cmrow>\u003cmn>4\u003c/mn>\u003cmo>±\u003c/mo>\u003cmsqrt>\u003cmn>15\u003c/mn>\u003c/msqrt>\u003c/mrow>\u003c/math>\u003c/span>。因為 \u003cspan class=\"math\" data-latex=\"\\sqrt{15}&lt;4\">\u003cmath>\u003cmrow>\u003cmsqrt>\u003cmn>15\u003c/mn>\u003c/msqrt>\u003cmo>&lt;\u003c/mo>\u003cmn>4\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，兩根皆為正；由 \u003cspan class=\"math\" data-latex=\"a&lt;c\">\u003cmath>\u003cmrow>\u003cmi>a\u003c/mi>\u003cmo>&lt;\u003c/mo>\u003cmi>c\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span> 取較小的根。"
+            ],
+            "answerStatus": "verified",
+            "answer": "\u003cspan class=\"math\" data-latex=\"4-\\sqrt{15}\">\u003cmath>\u003cmrow>\u003cmn>4\u003c/mn>\u003cmo>−\u003c/mo>\u003cmsqrt>\u003cmn>15\u003c/mn>\u003c/msqrt>\u003c/mrow>\u003c/math>\u003c/span>",
+            "answerText": "\u003cspan class=\"math\" data-latex=\"4-\\sqrt{15}\">\u003cmath>\u003cmrow>\u003cmn>4\u003c/mn>\u003cmo>−\u003c/mo>\u003cmsqrt>\u003cmn>15\u003c/mn>\u003c/msqrt>\u003c/mrow>\u003c/math>\u003c/span>",
+            "optionAnalysis": {},
+            "pitfalls": ["先根據圖形的定義域確認橫坐標為正，再用大小條件挑選根。"],
+            "notes": []
+          },
+          "practice": {
+            "type": "numeric",
+            "stem": "點 \u003cspan class=\"math\" data-latex=\"P(a,b)\">\u003cmath>\u003cmrow>\u003cmi>P\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>a\u003c/mi>\u003cmo separator=\"true\">,\u003c/mo>\u003cmi>b\u003c/mi>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"Q(c,d)\">\u003cmath>\u003cmrow>\u003cmi>Q\u003c/mi>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>c\u003c/mi>\u003cmo separator=\"true\">,\u003c/mo>\u003cmi>d\u003c/mi>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span> 位於 \u003cspan class=\"math\" data-latex=\"y=-\\log x\">\u003cmath>\u003cmrow>\u003cmi>y\u003c/mi>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmi>x\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span> 上，且 \u003cspan class=\"math\" data-latex=\"a&lt;c\">\u003cmath>\u003cmrow>\u003cmi>a\u003c/mi>\u003cmo>&lt;\u003c/mo>\u003cmi>c\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>。若 \u003cspan class=\"math\" data-latex=\"a+c=25\">\u003cmath>\u003cmrow>\u003cmi>a\u003c/mi>\u003cmo>+\u003c/mo>\u003cmi>c\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>25\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 且 \u003cspan class=\"math\" data-latex=\"b+d=-2\">\u003cmath>\u003cmrow>\u003cmi>b\u003c/mi>\u003cmo>+\u003c/mo>\u003cmi>d\u003c/mi>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>2\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，求 \u003cspan class=\"math\" data-latex=\"c-a\">\u003cmath>\u003cmrow>\u003cmi>c\u003c/mi>\u003cmo>−\u003c/mo>\u003cmi>a\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>。",
+            "options": {},
+            "requiredSelections": null,
+            "answer": 15,
+            "grading": { "unit": "無單位", "tolerance": 0 },
+            "answerText": "\u003cspan class=\"math\" data-latex=\"15\">\u003cmath>\u003cmn>15\u003c/mn>\u003c/math>\u003c/span>",
+            "steps": [
+              "\u003cspan class=\"math\" data-latex=\"-\\log a-\\log c=-2\">\u003cmath>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmi>a\u003c/mi>\u003cmo>−\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmi>c\u003c/mi>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>2\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，得 \u003cspan class=\"math\" data-latex=\"ac=10^2=100\">\u003cmath>\u003cmrow>\u003cmi>a\u003c/mi>\u003cmi>c\u003c/mi>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmn>10\u003c/mn>\u003cmn>2\u003c/mn>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmn>100\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "兩數是 \u003cspan class=\"math\" data-latex=\"t^2-25t+100=(t-5)(t-20)=0\">\u003cmath>\u003cmrow>\u003cmsup>\u003cmi>t\u003c/mi>\u003cmn class=\"tml-med-pad\">2\u003c/mn>\u003c/msup>\u003cmo>−\u003c/mo>\u003cmn>25\u003c/mn>\u003cmi>t\u003c/mi>\u003cmo>+\u003c/mo>\u003cmn>100\u003c/mn>\u003cmo>=\u003c/mo>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>t\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>5\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>t\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>20\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmo>=\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 的根，依大小得 \u003cspan class=\"math\" data-latex=\"a=5\">\u003cmath>\u003cmrow>\u003cmi>a\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>5\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>、\u003cspan class=\"math\" data-latex=\"c=20\">\u003cmath>\u003cmrow>\u003cmi>c\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>20\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，差為 \u003cspan class=\"math\" data-latex=\"15\">\u003cmath>\u003cmn>15\u003c/mn>\u003c/math>\u003c/span>。"
+            ]
+          }
+        },
+        {
+          "id": "fill-O",
+          "questionVersion": 1,
+          "type": "numeric",
+          "number": "O",
+          "source": { "file": "20261205_段考2_03.jpg", "page": 3 },
+          "options": {},
+          "requiredSelections": null,
+          "diagram": null,
+          "uncertainties": [],
+          "stem": "設 \u003cspan class=\"math\" data-latex=\"a_1,a_2,\\ldots,a_n\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>a\u003c/mi>\u003cmn>1\u003c/mn>\u003c/msub>\u003cmo separator=\"true\">,\u003c/mo>\u003cmsub>\u003cmi>a\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo separator=\"true\">,\u003c/mo>\u003cmi>…\u003c/mi>\u003cmo separator=\"true\">,\u003c/mo>\u003cmsub>\u003cmi>a\u003c/mi>\u003cmi>n\u003c/mi>\u003c/msub>\u003c/mrow>\u003c/math>\u003c/span> 是首項為 \u003cspan class=\"math\" data-latex=\"1\">\u003cmath>\u003cmn>1\u003c/mn>\u003c/math>\u003c/span> 且公比為 \u003cspan class=\"math\" data-latex=\"\\sqrt{10}\">\u003cmath>\u003cmsqrt>\u003cmn>10\u003c/mn>\u003c/msqrt>\u003c/math>\u003c/span> 的等比數列。若項數 \u003cspan class=\"math\" data-latex=\"n\">\u003cmath>\u003cmi>n\u003c/mi>\u003c/math>\u003c/span> 滿足 \u003cspan class=\"math\" data-latex=\"\\log a_1-\\log a_2+\\log a_3-\\log a_4\">\u003cmath>\u003cmrow>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmsub>\u003cmi>a\u003c/mi>\u003cmn>1\u003c/mn>\u003c/msub>\u003cmo>−\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmsub>\u003cmi>a\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo>+\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmsub>\u003cmi>a\u003c/mi>\u003cmn>3\u003c/mn>\u003c/msub>\u003cmo>−\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmsub>\u003cmi>a\u003c/mi>\u003cmn>4\u003c/mn>\u003c/msub>\u003c/mrow>\u003c/math>\u003c/span> \u003cspan class=\"math\" data-latex=\"+\\cdots+(-1)^{n-1}\\log a_n\\ge 20\">\u003cmath>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\">+\u003c/mo>\u003cmi>⋯\u003c/mi>\u003cmo>+\u003c/mo>\u003cmsup>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmi>n\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003c/msup>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmsub>\u003cmi>a\u003c/mi>\u003cmi>n\u003c/mi>\u003c/msub>\u003cmo>≥\u003c/mo>\u003cmn>20\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，求滿足此不等式的最小 \u003cspan class=\"math\" data-latex=\"n\">\u003cmath>\u003cmi>n\u003c/mi>\u003c/math>\u003c/span>。",
+          "solution": {
+            "id": "fill-O",
+            "questionVersion": 1,
+            "topic": "等比數列的交錯對數和",
+            "insight": "公比取對數後是常數，因此各項的對數成等差數列。把相鄰的一加一減配對，再分奇偶。",
+            "steps": [
+              "\u003cspan class=\"math\" data-latex=\"a_k=(\\sqrt{10})^{k-1}\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>a\u003c/mi>\u003cmi>k\u003c/mi>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmsqrt>\u003cmn>10\u003c/mn>\u003c/msqrt>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmi>k\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003c/msup>\u003c/mrow>\u003c/math>\u003c/span>，所以 \u003cspan class=\"math\" data-latex=\"\\log a_k=\\frac{k-1}{2}\">\u003cmath>\u003cmrow>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmsub>\u003cmi>a\u003c/mi>\u003cmi>k\u003c/mi>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmrow>\u003cmi>k\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "第 \u003cspan class=\"math\" data-latex=\"2j-1\">\u003cmath>\u003cmrow>\u003cmn>2\u003c/mn>\u003cmi>j\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 項的對數減去第 \u003cspan class=\"math\" data-latex=\"2j\">\u003cmath>\u003cmrow>\u003cmn>2\u003c/mn>\u003cmi>j\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span> 項的對數，差固定是 \u003cspan class=\"math\" data-latex=\"-\\frac12\">\u003cmath>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003c/mrow>\u003c/math>\u003c/span>。若 \u003cspan class=\"math\" data-latex=\"n=2m\">\u003cmath>\u003cmrow>\u003cmi>n\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>2\u003c/mn>\u003cmi>m\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>，合計 \u003cspan class=\"math\" data-latex=\"-\\frac m2&lt;0\">\u003cmath>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmfrac>\u003cmi>m\u003c/mi>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003cmo>&lt;\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，無法達到 \u003cspan class=\"math\" data-latex=\"20\">\u003cmath>\u003cmn>20\u003c/mn>\u003c/math>\u003c/span>。",
+              "若 \u003cspan class=\"math\" data-latex=\"n=2m+1\">\u003cmath>\u003cmrow>\u003cmi>n\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>2\u003c/mn>\u003cmi>m\u003c/mi>\u003cmo>+\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，配完 \u003cspan class=\"math\" data-latex=\"m\">\u003cmath>\u003cmi>m\u003c/mi>\u003c/math>\u003c/span> 組後還要加上 \u003cspan class=\"math\" data-latex=\"\\log a_{2m+1}=m\">\u003cmath>\u003cmrow>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmsub>\u003cmi>a\u003c/mi>\u003cmrow>\u003cmn>2\u003c/mn>\u003cmi>m\u003c/mi>\u003cmo>+\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmi>m\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>，合計 \u003cspan class=\"math\" data-latex=\"\\frac m2\">\u003cmath>\u003cmfrac>\u003cmi>m\u003c/mi>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003c/math>\u003c/span>。",
+              "要使 \u003cspan class=\"math\" data-latex=\"\\frac m2\\ge20\">\u003cmath>\u003cmrow>\u003cmfrac>\u003cmi>m\u003c/mi>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003cmo>≥\u003c/mo>\u003cmn>20\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，最小 \u003cspan class=\"math\" data-latex=\"m\">\u003cmath>\u003cmi>m\u003c/mi>\u003c/math>\u003c/span> 是 \u003cspan class=\"math\" data-latex=\"40\">\u003cmath>\u003cmn>40\u003c/mn>\u003c/math>\u003c/span>，故最小 \u003cspan class=\"math\" data-latex=\"n=2\\cdot40+1=81\">\u003cmath>\u003cmrow>\u003cmi>n\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>2\u003c/mn>\u003cmo>⋅\u003c/mo>\u003cmn>40\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>81\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。"
+            ],
+            "answerStatus": "verified",
+            "answer": "\u003cspan class=\"math\" data-latex=\"81\">\u003cmath>\u003cmn>81\u003c/mn>\u003c/math>\u003c/span>",
+            "answerText": "\u003cspan class=\"math\" data-latex=\"81\">\u003cmath>\u003cmn>81\u003c/mn>\u003c/math>\u003c/span>",
+            "optionAnalysis": {},
+            "pitfalls": ["奇數項數多出一個正項。分別整理奇、偶項數後，再比較各自是否能達到門檻。"],
+            "notes": []
+          },
+          "practice": {
+            "type": "numeric",
+            "stem": "等比數列 \u003cspan class=\"math\" data-latex=\"a_1,a_2,\\ldots\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>a\u003c/mi>\u003cmn>1\u003c/mn>\u003c/msub>\u003cmo separator=\"true\">,\u003c/mo>\u003cmsub>\u003cmi>a\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo separator=\"true\">,\u003c/mo>\u003cmi>…\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span> 首項為 \u003cspan class=\"math\" data-latex=\"1\">\u003cmath>\u003cmn>1\u003c/mn>\u003c/math>\u003c/span>、公比為 \u003cspan class=\"math\" data-latex=\"100\">\u003cmath>\u003cmn>100\u003c/mn>\u003c/math>\u003c/span>。令 \u003cspan class=\"math\" data-latex=\"S_n=\\log a_1-\\log a_2\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>S\u003c/mi>\u003cmi>n\u003c/mi>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmsub>\u003cmi>a\u003c/mi>\u003cmn>1\u003c/mn>\u003c/msub>\u003cmo>−\u003c/mo>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmsub>\u003cmi>a\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003c/mrow>\u003c/math>\u003c/span> \u003cspan class=\"math\" data-latex=\"+\\cdots+(-1)^{n-1}\\log a_n\">\u003cmath>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\">+\u003c/mo>\u003cmi>⋯\u003c/mi>\u003cmo>+\u003c/mo>\u003cmsup>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cmrow>\u003cmi>n\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003c/msup>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmsub>\u003cmi>a\u003c/mi>\u003cmi>n\u003c/mi>\u003c/msub>\u003c/mrow>\u003c/math>\u003c/span>。求使 \u003cspan class=\"math\" data-latex=\"S_n\\le -30\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>S\u003c/mi>\u003cmi>n\u003c/mi>\u003c/msub>\u003cmo>≤\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>30\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 的最小正整數 \u003cspan class=\"math\" data-latex=\"n\">\u003cmath>\u003cmi>n\u003c/mi>\u003c/math>\u003c/span>。",
+            "options": {},
+            "requiredSelections": null,
+            "answer": 30,
+            "grading": { "unit": "項", "tolerance": 0 },
+            "answerText": "\u003cspan class=\"math\" data-latex=\"30\">\u003cmath>\u003cmn>30\u003c/mn>\u003c/math>\u003c/span> 項",
+            "steps": [
+              "\u003cspan class=\"math\" data-latex=\"\\log a_k=2(k-1)\">\u003cmath>\u003cmrow>\u003cmrow>\u003cmi>log\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmspace width=\"0.1667em\">\u003c/mspace>\u003c/mrow>\u003cmsub>\u003cmi>a\u003c/mi>\u003cmi>k\u003c/mi>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmn>2\u003c/mn>\u003cmrow>\u003cmo fence=\"true\" form=\"prefix\" stretchy=\"false\">(\u003c/mo>\u003cmi>k\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo fence=\"true\" form=\"postfix\" stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003c/mrow>\u003c/math>\u003c/span>，每組相鄰的一加一減合計 \u003cspan class=\"math\" data-latex=\"-2\">\u003cmath>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>2\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "若 \u003cspan class=\"math\" data-latex=\"n=2m\">\u003cmath>\u003cmrow>\u003cmi>n\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>2\u003c/mn>\u003cmi>m\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>，則 \u003cspan class=\"math\" data-latex=\"S_n=-2m\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>S\u003c/mi>\u003cmi>n\u003c/mi>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>2\u003c/mn>\u003cmi>m\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>；若 \u003cspan class=\"math\" data-latex=\"n=2m+1\">\u003cmath>\u003cmrow>\u003cmi>n\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>2\u003c/mn>\u003cmi>m\u003c/mi>\u003cmo>+\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，多加 \u003cspan class=\"math\" data-latex=\"4m\">\u003cmath>\u003cmrow>\u003cmn>4\u003c/mn>\u003cmi>m\u003c/mi>\u003c/mrow>\u003c/math>\u003c/span>，所以 \u003cspan class=\"math\" data-latex=\"S_n=2m\\ge0\">\u003cmath>\u003cmrow>\u003cmsub>\u003cmi>S\u003c/mi>\u003cmi>n\u003c/mi>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmn>2\u003c/mn>\u003cmi>m\u003c/mi>\u003cmo>≥\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。",
+              "只有偶數項數能達標，且 \u003cspan class=\"math\" data-latex=\"-2m\\le -30\">\u003cmath>\u003cmrow>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>2\u003c/mn>\u003cmi>m\u003c/mi>\u003cmo>≤\u003c/mo>\u003cmo form=\"prefix\" stretchy=\"false\">−\u003c/mo>\u003cmn>30\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span> 得 \u003cspan class=\"math\" data-latex=\"m\\ge15\">\u003cmath>\u003cmrow>\u003cmi>m\u003c/mi>\u003cmo>≥\u003c/mo>\u003cmn>15\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>，所以最小 \u003cspan class=\"math\" data-latex=\"n=30\">\u003cmath>\u003cmrow>\u003cmi>n\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>30\u003c/mn>\u003c/mrow>\u003c/math>\u003c/span>。"
+            ]
+          }
+        }
+      ]
+    </script>
+    <script>
+      "use strict";
+      const questions = JSON.parse(document.getElementById("lesson-data").textContent),
+        nav = document.getElementById("question-nav"),
+        panels = document.getElementById("panels");
+      const state = new Map(questions.map((q) => [q.id, { step: 1, correct: false }]));
+      let current = 0;
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"']/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+        );
+      function original(q) {
+        return (
+          "<p>" +
+          q.stem +
+          "</p>" +
+          (q.options && Object.keys(q.options).length
+            ? "<ol>" +
+              Object.entries(q.options)
+                .map(([k, v]) => "<li>" + v + "</li>")
+                .join("") +
+              "</ol>"
+            : "")
+        );
+      }
+      function control(q, p) {
+        if (p.type === "multiple_choice")
+          return (
+            '<fieldset class="practice-options"><legend>選出所有正確選項</legend>' +
+            Object.entries(p.options)
+              .map(
+                ([k, v]) =>
+                  '<label class="practice-option"><input type="checkbox" name="choice" value="' +
+                  esc(k) +
+                  '"><span>' +
+                  v +
+                  "</span></label>",
+              )
+              .join("") +
+            "</fieldset>"
+          );
+        if (p.type === "single_choice")
+          return (
+            '<fieldset class="practice-options"><legend>選擇答案</legend>' +
+            Object.entries(p.options)
+              .map(
+                ([k, v]) =>
+                  '<label class="practice-option"><input type="radio" name="choice" value="' +
+                  esc(k) +
+                  '"><span>' +
+                  v +
+                  "</span></label>",
+              )
+              .join("") +
+            "</fieldset>"
+          );
+        return (
+          '<label class="input-row"><span>答案</span><input type="' +
+          (p.type === "text" ? "text" : "number") +
+          '" step="any" name="answer"><span class="unit">' +
+          esc(p.grading.unit) +
+          '</span></label><small class="grading-hint">容許誤差 0，±' +
+          esc(p.grading.tolerance) +
+          "</small>"
+        );
+      }
+      function render(q, i) {
+        const s = q.solution,
+          p = q.practice;
+        return (
+          '<article class="panel" data-qid="' +
+          esc(q.id) +
+          '" ' +
+          (i ? "hidden" : "") +
+          '><header class="panel-head"><span class="kicker">' +
+          (q.type === "multiple_choice" ? "多重選擇題" : "選填題") +
+          " · " +
+          esc(q.number) +
+          "</span><h2>" +
+          esc(s.topic) +
+          '</h2></header><section class="section"><h3>原題</h3><div class="question-box original-answer">' +
+          original(q) +
+          '</div><p class="source">來源：' +
+          esc(q.source.file) +
+          "，第 " +
+          q.source.page +
+          ' 頁</p></section><section class="section"><h3>讀題切入點</h3><p>' +
+          s.insight +
+          '</p></section><section class="section"><h3>逐步推導</h3><ol class="steps solution-steps">' +
+          s.steps
+            .map((x, n) => '<li class="step ' + (n ? "hidden" : "") + '">' + x + "</li>")
+            .join("") +
+          '</ol><div class="controls"><button data-action="prev-step" type="button">上一步</button><button class="primary" data-action="next-step" type="button">下一步</button><button data-action="show-all" type="button">展開全部</button></div></section><section class="section"><h3>原題答案</h3><div class="answer-box"><p class="answer-title">已驗證答案</p><p class="answer-text">' +
+          s.answerText +
+          "</p>" +
+          (Object.keys(s.optionAnalysis).length
+            ? '<ul class="analysis">' +
+              Object.entries(s.optionAnalysis)
+                .map(([k, v]) => "<li><b>(" + esc(k) + ")</b> " + v + "</li>")
+                .join("") +
+              "</ul>"
+            : "") +
+          '</div></section><section class="section"><h3>注意事項</h3><ul class="pitfalls">' +
+          s.pitfalls.map((x) => "<li>" + x + "</li>").join("") +
+          '</ul><div class="practice-card"><h3>變化練習</h3><p>' +
+          p.stem +
+          '</p><form data-qid="' +
+          esc(q.id) +
+          '" novalidate>' +
+          control(q, p) +
+          '<div class="controls"><button class="primary" data-action="submit-practice" type="submit">送出作答</button><button data-action="retry-practice" type="button" hidden>重新作答</button></div><div class="feedback" role="status" aria-live="polite"></div><div class="practice-solution" hidden><h4>答案與解析</h4><p class="score"></p><p>' +
+          p.answerText +
+          "</p><ol>" +
+          p.steps.map((x) => "<li>" + x + "</li>").join("") +
+          "</ol></div></form></div></section></article>"
+        );
+      }
+      questions.forEach((q, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.qid = q.id;
+        b.textContent = q.number;
+        b.setAttribute("aria-controls", "panel-" + q.id);
+        b.id = "nav-" + q.id;
+        nav.append(b);
+        panels.insertAdjacentHTML("beforeend", render(q, i));
+        panels.lastElementChild.id = "panel-" + q.id;
+      });
+      function panel(id = questions[current].id) {
+        return panels.querySelector('[data-qid="' + CSS.escape(id) + '"]');
+      }
+      function progress() {
+        document.getElementById("completion-count").textContent = String(
+          questions.filter((q) => state.get(q.id).correct).length,
+        );
+        document.getElementById("progress-copy").textContent =
+          "第 " + (current + 1) + " / " + questions.length + " 題";
+      }
+      function show(i) {
+        current = Math.max(0, Math.min(questions.length - 1, i));
+        questions.forEach((q, j) => {
+          panel(q.id).hidden = j !== current;
+          const b = document.getElementById("nav-" + q.id);
+          if (j === current) b.setAttribute("aria-current", "page");
+          else b.removeAttribute("aria-current");
+        });
+        document.getElementById("prev-question").disabled = current === 0;
+        document.getElementById("next-question").disabled = current === questions.length - 1;
+        progress();
+        updateSteps();
+      }
+      function updateSteps() {
+        const el = panel(),
+          n = state.get(questions[current].id).step,
+          steps = [...el.querySelectorAll(".step")];
+        steps.forEach((s, i) => s.classList.toggle("hidden", i >= n));
+        el.querySelector("[data-action=prev-step]").disabled = n <= 1;
+        el.querySelector("[data-action=next-step]").disabled = n >= steps.length;
+      }
+      function reset(id, resetSteps = true) {
+        const el = panel(id);
+        el.querySelector("form").reset();
+        el.querySelector(".feedback").textContent = "";
+        el.querySelector(".feedback").removeAttribute("data-state");
+        el.querySelector(".practice-solution").hidden = true;
+        el.querySelector("[data-action=retry-practice]").hidden = true;
+        el.querySelector("[data-action=submit-practice]").hidden = false;
+        const prior = state.get(id);
+        state.set(id, { step: resetSteps ? 1 : prior.step, correct: false });
+        show(current);
+      }
+      document.getElementById("prev-question").onclick = () => show(current - 1);
+      document.getElementById("next-question").onclick = () => show(current + 1);
+      document.getElementById("reset-question").onclick = () => reset(questions[current].id);
+      nav.onclick = (e) => {
+        const b = e.target.closest("button[data-qid]");
+        if (b) show(questions.findIndex((q) => q.id === b.dataset.qid));
+      };
+      panels.onclick = (e) => {
+        const b = e.target.closest("button[data-action]");
+        if (!b) return;
+        const id = b.closest("article").dataset.qid;
+        if (b.dataset.action === "retry-practice") {
+          reset(id, false);
+          return;
+        }
+        const st = state.get(id),
+          count = panel(id).querySelectorAll(".step").length;
+        if (b.dataset.action === "prev-step") st.step = Math.max(1, st.step - 1);
+        if (b.dataset.action === "next-step") st.step = Math.min(count, st.step + 1);
+        if (b.dataset.action === "show-all") st.step = count;
+        if (id === questions[current].id) updateSteps();
+      };
+      panels.onsubmit = (e) => {
+        const form = e.target.closest("form");
+        if (!form) return;
+        e.preventDefault();
+        const q = questions.find((x) => panel(x.id).contains(form)),
+          p = q.practice,
+          feedback = form.querySelector(".feedback"),
+          solution = form.querySelector(".practice-solution");
+        let actual, correct;
+        if (p.type === "multiple_choice" || p.type === "single_choice") {
+          actual = [...form.querySelectorAll("[name=choice]:checked")].map((x) => x.value).sort();
+          if (!actual.length) {
+            feedback.dataset.state = "empty";
+            feedback.textContent = "請先作答，再送出。";
+            return;
+          }
+          correct =
+            actual.length === p.answer.length &&
+            actual.every((x, i) => x === p.answer.slice().sort()[i]);
+        } else {
+          actual = form.querySelector("[name=answer]").value.trim();
+          if (!actual) {
+            feedback.dataset.state = "empty";
+            feedback.textContent = "請先輸入答案，再送出。";
+            return;
+          }
+          correct =
+            p.type === "text"
+              ? actual === p.answer
+              : Math.abs(Number(actual) - Number(p.answer)) <= p.grading.tolerance;
+        }
+        const st = state.get(q.id);
+        st.correct = correct;
+        feedback.dataset.state = correct ? "correct" : "wrong";
+        feedback.textContent = correct ? "答對了！" : "答案尚未正確，請查看解析。";
+        solution.hidden = false;
+        solution.querySelector(".score").textContent = correct ? "判定：正確" : "判定：尚未答對";
+        form.querySelector("[data-action=submit-practice]").hidden = true;
+        form.querySelector("[data-action=retry-practice]").hidden = false;
+        progress();
+      };
+      show(0);
+    </script>
+  </body>
+</html>

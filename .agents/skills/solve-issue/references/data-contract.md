@@ -21,6 +21,7 @@
 - `id`：對應題目識別。
 - `questionVersion`：實際採用的定稿題目版本，須與同一 `id` 的題目資料完全相同。
 - `topic`、`insight`：主題及讀題切入點字串。
+- `concepts`：解題所需核心觀念或公式的字串陣列，包含必要的符號說明及適用條件，供教材在讀題切入點之前呈現。
 - `steps`：依序排列的推導字串陣列。
 - `answerStatus`：`verified`、`ambiguous` 或 `unresolved`。
 - `answer`：選擇題一律使用字母陣列，單選也是陣列；未能確定時用 `null`。若只有最近選項，保留 `answer: null`，在 `notes` 說明其差異。

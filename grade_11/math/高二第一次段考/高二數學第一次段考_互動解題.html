@@ -417,9 +417,11 @@
       .question-footer { flex-direction: column; }
       .question-footer button { width: 100%; }
     }
-  </style>
+  .back-button{position:relative;display:block;margin:10px 12px;width:max-content;z-index:10;border:1px solid #ffffff88;border-radius:9px;background:#fff;color:#183650;padding:7px 12px;min-height:42px;font:inherit;cursor:pointer}.back-button:focus-visible{outline:3px solid #cd594266;outline-offset:3px}
+  @media print{.back-button{display:none!important}}
+</style>
 </head>
-<body>
+<body><button class="back-button" type="button" onclick="if(history.length>1)history.back()" aria-label="返回上一頁">← 返回</button>
   <a class="skip-link" href="#main-content">跳到主要內容</a>
   <header class="hero">
     <div class="hero-inner">
@@ -739,6 +741,29 @@
       panel.querySelectorAll('[data-jump]').forEach(btn => btn.addEventListener('click', () => navigate(btn.dataset.jump)));
     }
 
+    const questionConcepts = {
+      '2': ['<strong>角度與弧度：</strong><span class="formula">θ(rad)=θ°·π/180°</span>；同界角滿足 <span class="formula">α−β=2kπ</span>（k 為整數）。', '<strong>弧長與週期：</strong><span class="formula">s=rθ</span> 僅在 θ 用弧度時直接使用；<span class="formula">|sin x|</span> 的基本週期是 π。', '<strong>符號：</strong>r 是半徑、θ 是弧度角；判斷座標象限時，依 sin、cos 的正負判定。'],
+      '3': ['<strong>正弦合成：</strong><span class="formula">A sin x+B cos x=R sin(x+φ)</span>，其中 <span class="formula">R=√(A²+B²)</span> 是振幅。', '<strong>極值與週期：</strong>無垂直位移時值域為 [−R,R]；若自變數係數為 b，週期 <span class="formula">T=2π/|b|</span>。', '<strong>適用條件：</strong>A、B 為常數；相位 φ 需使 <span class="formula">R cosφ=A</span>、<span class="formula">R sinφ=−B</span>。'],
+      '4': ['<strong>正弦函數變換：</strong><span class="formula">f(x)=a sin(bx+c)+d</span> 的振幅為 |a|、週期為 <span class="formula">2π/|b|</span>、中線為 y=d。', '<strong>值域：</strong><span class="formula">d−|a|≤f(x)≤d+|a|</span>；a&lt;0 會上下翻轉。', '<strong>適用條件：</strong>b≠0；對稱、極值或函數值判斷應代回原函數，不只依振幅與週期猜測。'],
+      'A': ['<strong>係數比對：</strong><span class="formula">A sin x+B cos x=R sin(x+φ)</span>，因此 <span class="formula">A=R cosφ</span>、<span class="formula">B=R sinφ</span>。', '<strong>振幅：</strong><span class="formula">R=√(A²+B²)</span>。', '<strong>符號與象限：</strong>φ 同時由兩個係數決定；須依 A、B 的正負選對象限，不能只取反三角函數的主值。'],
+      'B': ['<strong>周長分段：</strong>開口皮帶總長 = 兩段直線長 + 各圓弧長；圓弧長使用 <span class="formula">s=rθ</span>（θ 為弧度）。', '<strong>外公切線：</strong>兩圓半徑差為 Δr、圓心距為 d 時，公切線直線段長由直角三角形得 <span class="formula">ℓ=√(d²−(Δr)²)</span>。', '<strong>適用條件：</strong>圓弧所對角與切線段需按圖形接觸幾何判定；不能把完整圓周或整個圓心角都算入皮帶。'],
+      'C': ['<strong>由極值找中線與振幅：</strong>若最大、最小值為 M、m，則 <span class="formula">d=(M+m)/2</span>、<span class="formula">|a|=(M−m)/2</span>。', '<strong>函數形式：</strong><span class="formula">f(x)=a sin(bx+c)+d</span>，週期 <span class="formula">T=2π/|b|</span>。', '<strong>適用條件：</strong>已知最高、最低點只能定出振幅與垂直位移；還需依指定點或相位條件決定水平位移及 a 的正負。'],
+      'D': ['<strong>交點轉方程：</strong>兩圖形 y=f(x)、y=g(x) 的交點橫坐標滿足 <span class="formula">f(x)=g(x)</span>。', '<strong>因式分解與根：</strong>移項得 <span class="formula">f(x)−g(x)=0</span>，保留所有因子並逐一求根。', '<strong>適用條件：</strong>所求區間需照題目限制；代回原方程確認根，並排除不在定義域或區間的解。'],
+      'E': ['<strong>正弦方程根的對稱：</strong><span class="formula">sin x=sin α</span> 的解為 <span class="formula">x=α+2kπ</span> 或 <span class="formula">x=π−α+2kπ</span>。', '<strong>餘弦方程：</strong><span class="formula">cos x=cos α</span> 的解為 <span class="formula">x=±α+2kπ</span>。', '<strong>適用條件：</strong>先列出指定範圍內的全部根，再配對對稱根；不可只列一個週期內的解而漏掉第二週期。'],
+      'F': ['<strong>切線半徑垂直：</strong>圓心到切點的半徑垂直切線；兩平行切線間距等於直徑 <span class="formula">2r</span>。', '<strong>弧長：</strong><span class="formula">s=rθ</span>（θ 用弧度）；若角以度表示，先換成弧度。', '<strong>適用條件：</strong>道路由直線與圓弧構成時分段計長；切點、圓心角及相切關係須依圖形確定。'],
+      'H': ['<strong>正弦圖形參數：</strong><span class="formula">f(x)=a sin(b(x−h))+d</span> 的振幅 |a|、週期 <span class="formula">2π/|b|</span>、水平位移 h、中線 y=d。', '<strong>變換順序：</strong>外部乘數改變縱向伸縮，括號內 x 的係數改變週期，x−h 表示右移 h。', '<strong>適用條件：</strong>b≠0；相位寫成 b(x−h) 時水平位移是 h，不要把括號展開後誤判位移。'],
+      'I': ['<strong>正弦定理：</strong><span class="formula">a/sin A=b/sin B=c/sin C</span>，邊與其對角必須配對。', '<strong>二倍角：</strong><span class="formula">sin 2θ=2 sinθ cosθ</span>；用來把正弦定理得到的三角比轉成目標角的倍角。', '<strong>適用條件：</strong>正弦定理用於三角形內角與對邊；二倍角恆等式對所有實數角成立。'],
+      'J': ['<strong>平方根的正負：</strong><span class="formula">x²=c</span>（c&gt;0）有 <span class="formula">x=±√c</span>；平方會消去原數的正負資訊。', '<strong>正弦值：</strong><span class="formula">sin θ=q</span> 通常在一週期內可能有兩個角，需依角度範圍檢查。', '<strong>適用條件：</strong>若題目未給象限、角度範圍或其他限制，就不能任意只選正根或唯一角。'],
+      'K': ['<strong>輔助角與最大值：</strong><span class="formula">A sin x+B cos x=R sin(x+φ)</span>，<span class="formula">R=√(A²+B²)</span>，故最大值為 R。', '<strong>係數向量：</strong>係數 (A,B) 的長度是 R；等價地由柯西不等式 <span class="formula">A sin x+B cos x≤√(A²+B²)</span>。', '<strong>適用條件：</strong>x 可取使兩向量方向一致的角時可達到上界；若有角度範圍限制，需另檢查可達性。'],
+      'L': ['<strong>座標向量與內積：</strong>向量 u=(u₁,u₂)、v=(v₁,v₂) 時，<span class="formula">u·v=u₁v₁+u₂v₂=|u||v|cosθ</span>。', '<strong>夾角：</strong><span class="formula">cosθ=(u·v)/(|u||v|)</span>；視線方向向量由觀測點指向目標點。', '<strong>適用條件：</strong>兩向量皆非零；夾角採 0≤θ≤π，計算前確認向量起點一致。'],
+      'M': ['<strong>三角形面積：</strong><span class="formula">K=½ab sin C</span>，a、b 為夾角 C 兩側的邊。', '<strong>和差化積：</strong><span class="formula">sin u+sin v=2 sin((u+v)/2) cos((u−v)/2)</span>。', '<strong>適用條件：</strong>先沿對角線拆成三角形並配對夾角；合併三角式時須保留角度定義與三角形內角範圍。']
+    };
+
+    function renderQuestionConcepts(q) {
+      const items = questionConcepts[q.id] || ['本題依題目所給條件選用相應三角函數、幾何關係，再代回檢查。'];
+      return `<section class="section-block" aria-labelledby="concepts-${q.id}"><div class="section-heading"><span>TOOLS</span><h3 id="concepts-${q.id}">解題所需觀念與公式</h3></div><div class="idea-box">${items.map(item => `<p>${item}</p>`).join('')}</div></section>`;
+    }
+
     function renderQuestion(q) {
       const revealed = appState.revealed.get(q.id) || 0;
       panel.innerHTML = `
@@ -751,6 +776,8 @@
             <div class="answer-box"><small>正確答案</small><strong>${q.answer}</strong></div>
           </header>
           <div class="question-prompt"><strong>題目重述</strong><br>${q.prompt}</div>
+
+          ${renderQuestionConcepts(q)}
 
           <section class="section-block" aria-labelledby="idea-${q.id}">
             <div class="section-heading"><span>START</span><h3 id="idea-${q.id}">看到題目，最初先想什麼？</h3></div>

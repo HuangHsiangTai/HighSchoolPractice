@@ -6,6 +6,7 @@
   <meta name="description" content="高二化學第 8 題互動解題，練習元素分析與凝固點下降。">
   <title>20261122 練習1｜第 8 題互動解題</title>
   <style>
+    .back-button { display: block; width: max-content; margin: 12px 16px; box-shadow: 0 2px 8px #0002; }
     :root {
       color-scheme: light;
       font-family: system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
@@ -87,12 +88,13 @@
       .toolbar, .step-controls { display: none !important; }
       .step-hidden { display: flex !important; }
       .practice-solution[hidden] { display: block !important; }
-      button, .practice-form-fields, .feedback { display: none !important; }
+      .back-button, button, .practice-form-fields, .feedback { display: none !important; }
       .step { break-inside: avoid; }
     }
   </style>
 </head>
 <body>
+  <button class="back-button" type="button" aria-label="返回上一頁" onclick="history.back()">← 返回</button>
   <header class="hero">
     <p>高二化學・元素分析與溶液性質</p>
     <h1>練習1｜第 8 題</h1>
@@ -125,6 +127,11 @@
           </ol>
         </div>
         <p class="source">20261122_練習1.jpg，第 147 頁</p>
+      </section>
+      <section class="section">
+        <h3>解題所需觀念與公式</h3>
+        <p>燃燒分析可由二氧化碳的莫耳數求碳原子莫耳數，由水的莫耳數乘以 2 求氫原子莫耳數；樣品原有氧的質量則以樣品總質量扣除碳、氫質量，再換算成氧原子莫耳數。各元素莫耳數除以最小值，可得最簡式。</p>
+        <p>稀溶液凝固點下降遵守 <span class="math" data-latex="\Delta T_f=K_f m"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Δ</mi><msub><mi>T</mi><mi>f</mi></msub><mo>=</mo><msub><mi>K</mi><mi>f</mi></msub><mi>m</mi></mrow></math></span>，其中 <span class="math" data-latex="m"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>m</mi></math></span> 是每公斤溶劑所含溶質莫耳數；適用於稀溶液且溶質不解離、不締合時。由此求溶質莫耳質量，再除以最簡式式量，得到分子式中的倍數。</p>
       </section>
       <section class="section">
         <h3>讀題切入點</h3>

@@ -1,12 +1,16 @@
 {
   "name": "high-school-practice-checks",
   "private": true,
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test:setup": "playwright install chromium",
+    "render:math": "node scripts/render-math.cjs",
     "test": "node --test tests/*.test.cjs"
   },
   "devDependencies": {
+    "katex": "0.16.22",
     "playwright": "1.65.0"
   }
 }

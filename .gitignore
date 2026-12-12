@@ -1,5 +1,6 @@
 *.jpg
 *.JPG
+*.jpeg
 *.pdf
 *.PDF
 node_modules/

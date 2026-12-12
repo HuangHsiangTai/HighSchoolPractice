@@ -7,6 +7,7 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 const manifest = require('./lessons.json');
+const { renderDocument } = require('../scripts/render-math.cjs');
 
 const root = path.resolve(__dirname, '..');
 const results = path.join(root, 'test-results');
@@ -33,6 +34,29 @@ async function discover(dir) {
 function classified() {
   return [...manifest.basic, ...manifest.full.map(lesson => lesson.path)];
 }
+
+test('LaTeX lesson sources have deterministic embedded MathML', async () => {
+  for (const lesson of manifest.full) {
+    const file = path.join(root, lesson.path);
+    const html = await fs.readFile(file, 'utf8');
+    if (!html.includes('id="lesson-data"')) continue;
+    const rendered = renderDocument(html);
+    const existing = html.match(/id="mathml-data">([\s\S]*?)<\/script>/);
+    if (existing) assert.deepEqual(JSON.parse(existing[1]), JSON.parse(rendered.match(/id="mathml-data">([\s\S]*?)<\/script>/)[1]), `${lesson.path}: embedded MathML must match its LaTeX source`);
+    const source = JSON.parse(rendered.match(/id="lesson-data">([\s\S]*?)<\/script>/)[1]);
+    const math = JSON.parse(rendered.match(/id="mathml-data">([\s\S]*?)<\/script>/)[1]);
+    const formulas = new Set();
+    const visit = value => {
+      if (typeof value === 'string') for (const match of value.matchAll(/\$([^$\n]+)\$/g)) formulas.add(match[1]);
+      else if (Array.isArray(value)) value.forEach(visit);
+      else if (value && typeof value === 'object') Object.values(value).forEach(visit);
+    };
+    visit(source);
+    assert.deepEqual(Object.keys(math).sort(), [...formulas].sort(), `${lesson.path}: formula source and cache must match`);
+    for (const tex of formulas) assert.match(math[tex], /<math[\s>]/, `${lesson.path}: ${tex} must render as MathML`);
+    assert.equal(renderDocument(html), rendered, `${lesson.path}: rendering must be deterministic`);
+  }
+});
 
 before(async () => { browser = await chromium.launch(); });
 after(async () => { if (browser) await browser.close(); });
@@ -66,6 +90,18 @@ async function withPage(name, file, run) {
 
 async function noOverflow(page) {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'horizontal overflow');
+}
+
+async function noClippedContent(page) {
+  const clipped = await page.locator('article[data-qid] *:visible').evaluateAll(elements => elements.flatMap(element => {
+    const style = getComputedStyle(element);
+    const clipsX = ['hidden', 'clip'].includes(style.overflowX);
+    const clipsY = ['hidden', 'clip'].includes(style.overflowY);
+    const clippedX = clipsX && element.scrollWidth > element.clientWidth + 1;
+    const clippedY = clipsY && element.scrollHeight > element.clientHeight + 1;
+    return clippedX || clippedY ? [{ tag: element.tagName, className: String(element.className), clippedX, clippedY }] : [];
+  }));
+  assert.deepEqual(clipped, [], 'visible lesson content must not be clipped; scrollable regions are allowed');
 }
 
 async function checkReferences(page) {
@@ -198,6 +234,7 @@ async function checkFull(page, lesson) {
     await action(panel(page, id), 'show-all').click();
     await panel(page, id).locator('details').evaluateAll(elements => elements.forEach(element => { element.open = true; }));
     await noOverflow(page);
+    await noClippedContent(page);
   }
   await page.emulateMedia({ media: 'print' });
   assert.equal(await page.locator('article[data-qid]:visible').count(), ids.length);
@@ -242,6 +279,9 @@ test('guards detect broken references, unrendered exponents and incorrect gradin
   await withPage('guard-regressions', lesson.path, async page => {
     await page.locator('button[data-qid]').first().evaluate(el => el.setAttribute('aria-controls', 'missing-target'));
     await assert.rejects(checkReferences(page), /aria-controls/);
+    await page.locator('article[data-qid]:visible').first().evaluate(el => el.insertAdjacentHTML('beforeend', '<div id="clip-test" style="width:50px;overflow:hidden"><div style="width:200px">test</div></div>'));
+    await assert.rejects(noClippedContent(page), /clipped/);
+    await page.locator('#clip-test').evaluate(el => el.remove());
     await page.locator('button[data-qid]').first().evaluate(el => el.setAttribute('aria-controls', 'panel-system-3'));
     await page.locator('article[data-qid]').first().evaluate(el => el.insertAdjacentText('beforeend', ' x^y'));
     await assert.rejects(checkRenderedFormulas(page), /unrendered exponent/);

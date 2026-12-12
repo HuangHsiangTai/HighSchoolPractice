@@ -502,6 +502,41 @@
           ]
         }
       ]
+    },
+    {
+      "path": "grade_11/math/段考3練習1/20261212_練習1_互動解題.html",
+      "questions": [
+        {
+          "id": "vector-8",
+          "type": "single_choice",
+          "correct": [
+            "A"
+          ],
+          "wrong": [
+            "B"
+          ]
+        },
+        {
+          "id": "coordinate-9",
+          "type": "single_choice",
+          "correct": [
+            "A"
+          ],
+          "wrong": [
+            "B"
+          ]
+        },
+        {
+          "id": "vector-10",
+          "type": "single_choice",
+          "correct": [
+            "A"
+          ],
+          "wrong": [
+            "B"
+          ]
+        }
+      ]
     }
   ]
 }

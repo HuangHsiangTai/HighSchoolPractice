@@ -710,6 +710,60 @@
           ]
         }
       ]
+    },
+    {
+      "path": "grade_11/math/段考3_數學3A_單元8_學習卷/段考3_數學3A_單元8_學習卷_互動解題.html",
+      "questions": [
+        {
+          "id": "fill-2",
+          "type": "multiple_choice",
+          "correct": [
+            "A",
+            "B",
+            "D"
+          ],
+          "wrong": [
+            "A",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "id": "fill-3",
+          "type": "single_choice",
+          "correct": [
+            "B"
+          ],
+          "wrong": [
+            "A"
+          ]
+        },
+        {
+          "id": "fill-5",
+          "type": "numeric",
+          "correct": "32",
+          "wrong": "36",
+          "unit": "平方單位",
+          "tolerance": "0"
+        },
+        {
+          "id": "mixed-1",
+          "type": "numeric",
+          "correct": "8",
+          "wrong": "12",
+          "unit": "公分",
+          "tolerance": "0"
+        },
+        {
+          "id": "mixed-2",
+          "type": "text",
+          "correct": "5:3:4",
+          "wrong": "4:3:5"
+        }
+      ]
     }
   ]
 }
